@@ -187,7 +187,7 @@ Geolocator Web is available only in [secure_contexts](https://developer.mozilla.
 <details>
 <summary>Windows</summary>
 
-To use the Geolocator plugin on Windows you need to be using Flutter 2.10 or higher. Flutter will automatically add the endorsed [geolocator_windows]() package to your application when you add the `geolocator: ^8.1.0` dependency to your `pubspec.yaml`.
+To use the Geolocator plugin on Windows you need to be using Flutter 3.44 or higher. Flutter will automatically add the endorsed [geolocator_windows]() package to your application when you add the `geolocator: ^8.1.0` dependency to your `pubspec.yaml`.
 
 </details>
 
