@@ -188,7 +188,8 @@ class Position {
 
   @override
   bool operator ==(Object other) {
-    var areEqual = other is Position &&
+    var areEqual =
+        other is Position &&
         other.accuracy == accuracy &&
         other.altitude == altitude &&
         other.altitudeAccuracy == altitudeAccuracy &&
@@ -252,13 +253,19 @@ class Position {
     final Map<dynamic, dynamic> positionMap = message;
 
     if (!positionMap.containsKey('latitude')) {
-      throw ArgumentError.value(positionMap, 'positionMap',
-          'The supplied map doesn\'t contain the mandatory key `latitude`.');
+      throw ArgumentError.value(
+        positionMap,
+        'positionMap',
+        'The supplied map doesn\'t contain the mandatory key `latitude`.',
+      );
     }
 
     if (!positionMap.containsKey('longitude')) {
-      throw ArgumentError.value(positionMap, 'positionMap',
-          'The supplied map doesn\'t contain the mandatory key `longitude`.');
+      throw ArgumentError.value(
+        positionMap,
+        'positionMap',
+        'The supplied map doesn\'t contain the mandatory key `longitude`.',
+      );
     }
 
     // Assume that the timestamp is null if the map does not contain one
@@ -295,48 +302,63 @@ class Position {
       // explicit `has_*` key therefore wins when it is present.
       hasAccuracy: _presence(positionMap, 'has_accuracy', 'accuracy'),
       hasAltitude: _presence(positionMap, 'has_altitude', 'altitude'),
-      hasAltitudeAccuracy:
-          _presence(positionMap, 'has_altitude_accuracy', 'altitude_accuracy'),
+      hasAltitudeAccuracy: _presence(
+        positionMap,
+        'has_altitude_accuracy',
+        'altitude_accuracy',
+      ),
       hasHeading: _presence(positionMap, 'has_heading', 'heading'),
-      hasHeadingAccuracy:
-          _presence(positionMap, 'has_heading_accuracy', 'heading_accuracy'),
+      hasHeadingAccuracy: _presence(
+        positionMap,
+        'has_heading_accuracy',
+        'heading_accuracy',
+      ),
       hasSpeed: _presence(positionMap, 'has_speed', 'speed'),
-      hasSpeedAccuracy:
-          _presence(positionMap, 'has_speed_accuracy', 'speed_accuracy'),
-      hasVerticalSpeed:
-          _presence(positionMap, 'has_vertical_speed', 'vertical_speed'),
-      hasVerticalSpeedAccuracy: _presence(positionMap,
-          'has_vertical_speed_accuracy', 'vertical_speed_accuracy'),
+      hasSpeedAccuracy: _presence(
+        positionMap,
+        'has_speed_accuracy',
+        'speed_accuracy',
+      ),
+      hasVerticalSpeed: _presence(
+        positionMap,
+        'has_vertical_speed',
+        'vertical_speed',
+      ),
+      hasVerticalSpeedAccuracy: _presence(
+        positionMap,
+        'has_vertical_speed_accuracy',
+        'vertical_speed_accuracy',
+      ),
     );
   }
 
   /// Converts the [Position] instance into a [Map] instance that can be
   /// serialized to JSON.
   Map<String, dynamic> toJson() => {
-        'longitude': longitude,
-        'latitude': latitude,
-        'timestamp': timestamp.millisecondsSinceEpoch,
-        'accuracy': accuracy,
-        'altitude': altitude,
-        'altitude_accuracy': altitudeAccuracy,
-        'floor': floor,
-        'heading': heading,
-        'heading_accuracy': headingAccuracy,
-        'speed': speed,
-        'speed_accuracy': speedAccuracy,
-        'is_mocked': isMocked,
-        'vertical_speed': verticalSpeed,
-        'vertical_speed_accuracy': verticalSpeedAccuracy,
-        'has_accuracy': hasAccuracy,
-        'has_altitude': hasAltitude,
-        'has_altitude_accuracy': hasAltitudeAccuracy,
-        'has_heading': hasHeading,
-        'has_heading_accuracy': hasHeadingAccuracy,
-        'has_speed': hasSpeed,
-        'has_speed_accuracy': hasSpeedAccuracy,
-        'has_vertical_speed': hasVerticalSpeed,
-        'has_vertical_speed_accuracy': hasVerticalSpeedAccuracy,
-      };
+    'longitude': longitude,
+    'latitude': latitude,
+    'timestamp': timestamp.millisecondsSinceEpoch,
+    'accuracy': accuracy,
+    'altitude': altitude,
+    'altitude_accuracy': altitudeAccuracy,
+    'floor': floor,
+    'heading': heading,
+    'heading_accuracy': headingAccuracy,
+    'speed': speed,
+    'speed_accuracy': speedAccuracy,
+    'is_mocked': isMocked,
+    'vertical_speed': verticalSpeed,
+    'vertical_speed_accuracy': verticalSpeedAccuracy,
+    'has_accuracy': hasAccuracy,
+    'has_altitude': hasAltitude,
+    'has_altitude_accuracy': hasAltitudeAccuracy,
+    'has_heading': hasHeading,
+    'has_heading_accuracy': hasHeadingAccuracy,
+    'has_speed': hasSpeed,
+    'has_speed_accuracy': hasSpeedAccuracy,
+    'has_vertical_speed': hasVerticalSpeed,
+    'has_vertical_speed_accuracy': hasVerticalSpeedAccuracy,
+  };
 
   /// Whether [map] carries a measurement for a field.
   ///
@@ -344,7 +366,10 @@ class Position {
   /// round trip), and otherwise falls back to the presence of the value key
   /// itself (a platform-channel message, where an unmeasured field is omitted).
   static bool _presence(
-      Map<dynamic, dynamic> map, String flagKey, String valueKey) {
+    Map<dynamic, dynamic> map,
+    String flagKey,
+    String valueKey,
+  ) {
     final flag = map[flagKey];
     if (flag is bool) {
       return flag;
