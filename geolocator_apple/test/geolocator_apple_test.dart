@@ -9,20 +9,18 @@ import 'event_channel_mock.dart';
 import 'method_channel_mock.dart';
 
 Position get mockPosition => Position(
-    latitude: 52.561270,
-    longitude: 5.639382,
-    timestamp: DateTime.fromMillisecondsSinceEpoch(
-      500,
-      isUtc: true,
-    ),
-    altitude: 3000.0,
-    altitudeAccuracy: 0.0,
-    accuracy: 0.0,
-    heading: 0.0,
-    headingAccuracy: 0.0,
-    speed: 0.0,
-    speedAccuracy: 0.0,
-    isMocked: false);
+  latitude: 52.561270,
+  longitude: 5.639382,
+  timestamp: DateTime.fromMillisecondsSinceEpoch(500, isUtc: true),
+  altitude: 3000.0,
+  altitudeAccuracy: 0.0,
+  accuracy: 0.0,
+  heading: 0.0,
+  headingAccuracy: 0.0,
+  speed: 0.0,
+  speedAccuracy: 0.0,
+  isMocked: false,
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -34,118 +32,114 @@ void main() {
 
     group('checkPermission: When checking for permission', () {
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive whenInUse if permission is granted when App is in use',
-          () async {
-        // Arrange
-        MethodChannelMock(
+        // ignore: lines_longer_than_80_chars
+        'Should receive whenInUse if permission is granted when App is in use',
+        () async {
+          // Arrange
+          MethodChannelMock(
             channelName: 'flutter.baseflow.com/geolocator_apple',
             method: 'checkPermission',
-            result: LocationPermission.whileInUse.index);
+            result: LocationPermission.whileInUse.index,
+          );
 
-        // Act
-        final permission = await GeolocatorApple().checkPermission();
+          // Act
+          final permission = await GeolocatorApple().checkPermission();
 
-        // Assert
-        expect(
-          permission,
-          LocationPermission.whileInUse,
-        );
-      });
+          // Assert
+          expect(permission, LocationPermission.whileInUse);
+        },
+      );
 
       test('Should receive always if permission is granted always', () async {
         // Arrange
         MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'checkPermission',
-            result: LocationPermission.always.index);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'checkPermission',
+          result: LocationPermission.always.index,
+        );
 
         // Act
         final permission = await GeolocatorApple().checkPermission();
 
         // Assert
-        expect(
-          permission,
-          LocationPermission.always,
-        );
+        expect(permission, LocationPermission.always);
       });
 
       test('Should receive denied if permission is denied', () async {
         // Arrange
         MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'checkPermission',
-            result: LocationPermission.denied.index);
-
-        // Act
-        final permission = await GeolocatorApple().checkPermission();
-
-        // Assert
-        expect(
-          permission,
-          LocationPermission.denied,
-        );
-      });
-
-      test('Should receive deniedForEver if permission is denied for ever',
-          () async {
-        // Arrange
-        MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'checkPermission',
-            result: LocationPermission.deniedForever.index);
-
-        // Act
-        final permission = await GeolocatorApple().checkPermission();
-
-        // Assert
-        expect(
-          permission,
-          LocationPermission.deniedForever,
-        );
-      });
-
-      test('Should receive an exception when permission definitions not found',
-          () async {
-        // Arrange
-        MethodChannelMock(
           channelName: 'flutter.baseflow.com/geolocator_apple',
           method: 'checkPermission',
-          result: PlatformException(
-            code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
-            message: 'Permission definitions are not found.',
-            details: null,
-          ),
+          result: LocationPermission.denied.index,
         );
 
         // Act
-        final permissionFuture = GeolocatorApple().checkPermission();
+        final permission = await GeolocatorApple().checkPermission();
 
         // Assert
-        expect(
-          permissionFuture,
-          throwsA(
-            isA<PermissionDefinitionsNotFoundException>().having(
-              (e) => e.message,
-              'description',
-              'Permission definitions are not found.',
-            ),
-          ),
-        );
+        expect(permission, LocationPermission.denied);
       });
+
+      test(
+        'Should receive deniedForEver if permission is denied for ever',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'checkPermission',
+            result: LocationPermission.deniedForever.index,
+          );
+
+          // Act
+          final permission = await GeolocatorApple().checkPermission();
+
+          // Assert
+          expect(permission, LocationPermission.deniedForever);
+        },
+      );
+
+      test(
+        'Should receive an exception when permission definitions not found',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'checkPermission',
+            result: PlatformException(
+              code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
+              message: 'Permission definitions are not found.',
+              details: null,
+            ),
+          );
+
+          // Act
+          final permissionFuture = GeolocatorApple().checkPermission();
+
+          // Assert
+          expect(
+            permissionFuture,
+            throwsA(
+              isA<PermissionDefinitionsNotFoundException>().having(
+                (e) => e.message,
+                'description',
+                'Permission definitions are not found.',
+              ),
+            ),
+          );
+        },
+      );
     });
 
-    group(
-        'requestTemporaryFullAccuracy: When requesting temporary full'
+    group('requestTemporaryFullAccuracy: When requesting temporary full'
         'accuracy.', () {
-      test(
-          'Should receive reduced accuracy if Location Accuracy is pinned to'
+      test('Should receive reduced accuracy if Location Accuracy is pinned to'
           ' reduced', () async {
         // Arrange
         final methodChannel = MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'requestTemporaryFullAccuracy',
-            result: 0);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'requestTemporaryFullAccuracy',
+          result: 0,
+        );
 
         final expectedArguments = <String, dynamic>{
           'purposeKey': 'purposeKeyValue',
@@ -167,290 +161,302 @@ void main() {
         ]);
       });
 
-      test(
-          'Should receive reduced accuracy if Location Accuracy is already set'
+      test('Should receive reduced accuracy if Location Accuracy is already set'
           ' to precise location accuracy', () async {
         // Arrange
         MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'requestTemporaryFullAccuracy',
-            result: 1);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'requestTemporaryFullAccuracy',
+          result: 1,
+        );
 
         // Act
-        final accuracy = await GeolocatorApple()
-            .requestTemporaryFullAccuracy(purposeKey: 'purposeKey');
+        final accuracy = await GeolocatorApple().requestTemporaryFullAccuracy(
+          purposeKey: 'purposeKey',
+        );
 
         // Assert
         expect(accuracy, LocationAccuracyStatus.precise);
       });
 
-      test('Should receive an exception when permission definitions not found',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'requestTemporaryFullAccuracy',
-          result: PlatformException(
-            code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
-            message: 'Permission definitions are not found.',
-            details: null,
-          ),
-        );
-
-        // Act
-        final future = GeolocatorApple()
-            .requestTemporaryFullAccuracy(purposeKey: 'purposeKey');
-
-        // Assert
-        expect(
-          future,
-          throwsA(
-            isA<PermissionDefinitionsNotFoundException>().having(
-              (e) => e.message,
-              'description',
-              'Permission definitions are not found.',
+      test(
+        'Should receive an exception when permission definitions not found',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'requestTemporaryFullAccuracy',
+            result: PlatformException(
+              code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
+              message: 'Permission definitions are not found.',
+              details: null,
             ),
-          ),
-        );
-      });
+          );
+
+          // Act
+          final future = GeolocatorApple().requestTemporaryFullAccuracy(
+            purposeKey: 'purposeKey',
+          );
+
+          // Assert
+          expect(
+            future,
+            throwsA(
+              isA<PermissionDefinitionsNotFoundException>().having(
+                (e) => e.message,
+                'description',
+                'Permission definitions are not found.',
+              ),
+            ),
+          );
+        },
+      );
     });
 
-    group('getLocationAccuracy: When requesting the Location Accuracy Status',
-        () {
-      test('Should receive reduced accuracy if Location Accuracy is reduced',
+    group(
+      'getLocationAccuracy: When requesting the Location Accuracy Status',
+      () {
+        test(
+          'Should receive reduced accuracy if Location Accuracy is reduced',
           () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'getLocationAccuracy',
-          result: 0,
+            // Arrange
+            MethodChannelMock(
+              channelName: 'flutter.baseflow.com/geolocator_apple',
+              method: 'getLocationAccuracy',
+              result: 0,
+            );
+
+            // Act
+            final locationAccuracy = await GeolocatorApple()
+                .getLocationAccuracy();
+
+            // Assert
+            expect(locationAccuracy, LocationAccuracyStatus.reduced);
+          },
         );
 
-        // Act
-        final locationAccuracy = await GeolocatorApple().getLocationAccuracy();
-
-        // Assert
-        expect(locationAccuracy, LocationAccuracyStatus.reduced);
-      });
-
-      test('Should receive reduced accuracy if Location Accuracy is reduced',
+        test(
+          'Should receive reduced accuracy if Location Accuracy is reduced',
           () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'getLocationAccuracy',
-          result: 1,
+            // Arrange
+            MethodChannelMock(
+              channelName: 'flutter.baseflow.com/geolocator_apple',
+              method: 'getLocationAccuracy',
+              result: 1,
+            );
+
+            // Act
+            final locationAccuracy = await GeolocatorApple()
+                .getLocationAccuracy();
+
+            // Assert
+            expect(locationAccuracy, LocationAccuracyStatus.precise);
+          },
         );
-
-        // Act
-        final locationAccuracy = await GeolocatorApple().getLocationAccuracy();
-
-        // Assert
-        expect(locationAccuracy, LocationAccuracyStatus.precise);
-      });
-    });
+      },
+    );
 
     group('requestPermission: When requesting for permission', () {
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive whenInUse if permission is granted when App is in use',
-          () async {
-        // Arrange
-        MethodChannelMock(
+        // ignore: lines_longer_than_80_chars
+        'Should receive whenInUse if permission is granted when App is in use',
+        () async {
+          // Arrange
+          MethodChannelMock(
             channelName: 'flutter.baseflow.com/geolocator_apple',
             method: 'requestPermission',
-            result: LocationPermission.whileInUse.index);
+            result: LocationPermission.whileInUse.index,
+          );
 
-        // Act
-        final permission = await GeolocatorApple().requestPermission();
+          // Act
+          final permission = await GeolocatorApple().requestPermission();
 
-        // Assert
-        expect(
-          permission,
-          LocationPermission.whileInUse,
-        );
-      });
+          // Assert
+          expect(permission, LocationPermission.whileInUse);
+        },
+      );
 
       test('Should receive always if permission is granted always', () async {
         // Arrange
         MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'requestPermission',
-            result: LocationPermission.always.index);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'requestPermission',
+          result: LocationPermission.always.index,
+        );
 
         // Act
         final permission = await GeolocatorApple().requestPermission();
 
         // Assert
-        expect(
-          permission,
-          LocationPermission.always,
-        );
+        expect(permission, LocationPermission.always);
       });
 
       test('Should receive denied if permission is denied', () async {
         // Arrange
         MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'requestPermission',
-            result: LocationPermission.denied.index);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'requestPermission',
+          result: LocationPermission.denied.index,
+        );
 
         // Act
         final permission = await GeolocatorApple().requestPermission();
 
         // Assert
-        expect(
-          permission,
-          LocationPermission.denied,
-        );
+        expect(permission, LocationPermission.denied);
       });
 
-      test('Should receive deniedForever if permission is denied for ever',
-          () async {
-        // Arrange
-        MethodChannelMock(
+      test(
+        'Should receive deniedForever if permission is denied for ever',
+        () async {
+          // Arrange
+          MethodChannelMock(
             channelName: 'flutter.baseflow.com/geolocator_apple',
             method: 'requestPermission',
-            result: LocationPermission.deniedForever.index);
+            result: LocationPermission.deniedForever.index,
+          );
 
-        // Act
-        final permission = await GeolocatorApple().requestPermission();
+          // Act
+          final permission = await GeolocatorApple().requestPermission();
 
-        // Assert
-        expect(
-          permission,
-          LocationPermission.deniedForever,
-        );
-      });
+          // Assert
+          expect(permission, LocationPermission.deniedForever);
+        },
+      );
 
-      test('Should receive an exception when already requesting permission',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'requestPermission',
-          result: PlatformException(
-            code: "PERMISSION_REQUEST_IN_PROGRESS",
-            message: "Permissions already being requested.",
-            details: null,
-          ),
-        );
-
-        // Act
-        final permissionFuture = GeolocatorApple().requestPermission();
-
-        // Assert
-        expect(
-          permissionFuture,
-          throwsA(
-            isA<PermissionRequestInProgressException>().having(
-              (e) => e.message,
-              'description',
-              'Permissions already being requested.',
+      test(
+        'Should receive an exception when already requesting permission',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'requestPermission',
+            result: PlatformException(
+              code: "PERMISSION_REQUEST_IN_PROGRESS",
+              message: "Permissions already being requested.",
+              details: null,
             ),
-          ),
-        );
-      });
+          );
 
-      test('Should receive an exception when permission definitions not found',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'requestPermission',
-          result: PlatformException(
-            code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
-            message: 'Permission definitions are not found.',
-            details: null,
-          ),
-        );
+          // Act
+          final permissionFuture = GeolocatorApple().requestPermission();
 
-        // Act
-        final permissionFuture = GeolocatorApple().requestPermission();
-
-        // Assert
-        expect(
-          permissionFuture,
-          throwsA(
-            isA<PermissionDefinitionsNotFoundException>().having(
-              (e) => e.message,
-              'description',
-              'Permission definitions are not found.',
+          // Assert
+          expect(
+            permissionFuture,
+            throwsA(
+              isA<PermissionRequestInProgressException>().having(
+                (e) => e.message,
+                'description',
+                'Permissions already being requested.',
+              ),
             ),
-          ),
-        );
-      });
+          );
+        },
+      );
 
-      test('Should receive an exception when android activity is missing',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'requestPermission',
-          result: PlatformException(
-            code: 'ACTIVITY_MISSING',
-            message: 'Activity is missing.',
-            details: null,
-          ),
-        );
-
-        // Act
-        final permissionFuture = GeolocatorApple().requestPermission();
-
-        // Assert
-        expect(
-          permissionFuture,
-          throwsA(
-            isA<ActivityMissingException>().having(
-              (e) => e.message,
-              'description',
-              'Activity is missing.',
+      test(
+        'Should receive an exception when permission definitions not found',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'requestPermission',
+            result: PlatformException(
+              code: 'PERMISSION_DEFINITIONS_NOT_FOUND',
+              message: 'Permission definitions are not found.',
+              details: null,
             ),
-          ),
-        );
-      });
+          );
+
+          // Act
+          final permissionFuture = GeolocatorApple().requestPermission();
+
+          // Assert
+          expect(
+            permissionFuture,
+            throwsA(
+              isA<PermissionDefinitionsNotFoundException>().having(
+                (e) => e.message,
+                'description',
+                'Permission definitions are not found.',
+              ),
+            ),
+          );
+        },
+      );
+
+      test(
+        'Should receive an exception when android activity is missing',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'requestPermission',
+            result: PlatformException(
+              code: 'ACTIVITY_MISSING',
+              message: 'Activity is missing.',
+              details: null,
+            ),
+          );
+
+          // Act
+          final permissionFuture = GeolocatorApple().requestPermission();
+
+          // Assert
+          expect(
+            permissionFuture,
+            throwsA(
+              isA<ActivityMissingException>().having(
+                (e) => e.message,
+                'description',
+                'Activity is missing.',
+              ),
+            ),
+          );
+        },
+      );
     });
 
-    group('isLocationServiceEnabled: When checking the location service status',
-        () {
-      test('Should receive true if location services are enabled', () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'isLocationServiceEnabled',
-          result: true,
+    group(
+      'isLocationServiceEnabled: When checking the location service status',
+      () {
+        test('Should receive true if location services are enabled', () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'isLocationServiceEnabled',
+            result: true,
+          );
+
+          // Act
+          final isLocationServiceEnabled = await GeolocatorApple()
+              .isLocationServiceEnabled();
+
+          // Assert
+          expect(isLocationServiceEnabled, true);
+        });
+
+        test(
+          'Should receive false if location services are disabled',
+          () async {
+            // Arrange
+            MethodChannelMock(
+              channelName: 'flutter.baseflow.com/geolocator_apple',
+              method: 'isLocationServiceEnabled',
+              result: false,
+            );
+
+            // Act
+            final isLocationServiceEnabled = await GeolocatorApple()
+                .isLocationServiceEnabled();
+
+            // Assert
+            expect(isLocationServiceEnabled, false);
+          },
         );
-
-        // Act
-        final isLocationServiceEnabled =
-            await GeolocatorApple().isLocationServiceEnabled();
-
-        // Assert
-        expect(
-          isLocationServiceEnabled,
-          true,
-        );
-      });
-
-      test('Should receive false if location services are disabled', () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'isLocationServiceEnabled',
-          result: false,
-        );
-
-        // Act
-        final isLocationServiceEnabled =
-            await GeolocatorApple().isLocationServiceEnabled();
-
-        // Assert
-        expect(
-          isLocationServiceEnabled,
-          false,
-        );
-      });
-    });
+      },
+    );
 
     group('getLastKnownPosition: When requesting the last know position', () {
       test('Should receive a position if permissions are granted', () async {
@@ -473,10 +479,7 @@ void main() {
         // Arrange
         expect(position, mockPosition);
         expect(methodChannel.log, <Matcher>[
-          isMethodCall(
-            'getLastKnownPosition',
-            arguments: expectedArguments,
-          ),
+          isMethodCall('getLastKnownPosition', arguments: expectedArguments),
         ]);
       });
 
@@ -515,16 +518,20 @@ void main() {
       test('Should receive a position if permissions are granted', () async {
         // Arrange
         final channel = MethodChannelMock(
-            channelName: 'flutter.baseflow.com/geolocator_apple',
-            method: 'getCurrentPosition',
-            result: mockPosition.toJson());
-        const expectedArguments =
-            LocationSettings(accuracy: LocationAccuracy.low);
+          channelName: 'flutter.baseflow.com/geolocator_apple',
+          method: 'getCurrentPosition',
+          result: mockPosition.toJson(),
+        );
+        const expectedArguments = LocationSettings(
+          accuracy: LocationAccuracy.low,
+        );
 
         // Act
         final position = await GeolocatorApple().getCurrentPosition(
-            locationSettings:
-                const LocationSettings(accuracy: LocationAccuracy.low));
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+          ),
+        );
 
         // Assert
         expect(position, mockPosition);
@@ -553,13 +560,15 @@ void main() {
         // Act
         final plugin = GeolocatorApple();
         final firstPosition = await plugin.getCurrentPosition(
-            locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-        ));
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+          ),
+        );
         final secondPosition = await plugin.getCurrentPosition(
-            locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-        ));
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+          ),
+        );
 
         // Assert
         expect(firstPosition, mockPosition);
@@ -576,132 +585,132 @@ void main() {
         ]);
       });
 
-      test('Should throw a permission denied exception if permission is denied',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'getCurrentPosition',
-          result: PlatformException(
-            code: 'PERMISSION_DENIED',
-            message: 'Permission denied',
-            details: null,
-          ),
-        );
-
-        // Act
-        final future = GeolocatorApple().getCurrentPosition();
-
-        // Assert
-        expect(
-          future,
-          throwsA(
-            isA<PermissionDeniedException>().having(
-              (e) => e.message,
-              'message',
-              'Permission denied',
-            ),
-          ),
-        );
-      });
-
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should throw a location service disabled exception if location services are disabled',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          method: 'getCurrentPosition',
-          result: PlatformException(
-            code: 'LOCATION_SERVICES_DISABLED',
-            message: '',
-            details: null,
-          ),
-        );
-
-        // Act
-        final future = GeolocatorApple().getCurrentPosition();
-
-        // Assert
-        expect(
-          future,
-          throwsA(isA<LocationServiceDisabledException>()),
-        );
-      });
-
-      test('Should throw a timeout exception when timeLimit is reached',
-          () async {
-        // Arrange
-        MethodChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_apple',
-          delay: const Duration(milliseconds: 10),
-          method: 'getCurrentPosition',
-          result: mockPosition.toJson(),
-        );
-
-        try {
-          await GeolocatorApple().getCurrentPosition(
-            locationSettings: const LocationSettings(
-              timeLimit: Duration(milliseconds: 5),
+        'Should throw a permission denied exception if permission is denied',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'getCurrentPosition',
+            result: PlatformException(
+              code: 'PERMISSION_DENIED',
+              message: 'Permission denied',
+              details: null,
             ),
           );
 
-          fail('Expected a TimeoutException and should not reach here.');
-        } on TimeoutException catch (e) {
-          expect(e, isA<TimeoutException>());
-        }
-      });
+          // Act
+          final future = GeolocatorApple().getCurrentPosition();
+
+          // Assert
+          expect(
+            future,
+            throwsA(
+              isA<PermissionDeniedException>().having(
+                (e) => e.message,
+                'message',
+                'Permission denied',
+              ),
+            ),
+          );
+        },
+      );
+
+      test(
+        // ignore: lines_longer_than_80_chars
+        'Should throw a location service disabled exception if location services are disabled',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            method: 'getCurrentPosition',
+            result: PlatformException(
+              code: 'LOCATION_SERVICES_DISABLED',
+              message: '',
+              details: null,
+            ),
+          );
+
+          // Act
+          final future = GeolocatorApple().getCurrentPosition();
+
+          // Assert
+          expect(future, throwsA(isA<LocationServiceDisabledException>()));
+        },
+      );
+
+      test(
+        'Should throw a timeout exception when timeLimit is reached',
+        () async {
+          // Arrange
+          MethodChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_apple',
+            delay: const Duration(milliseconds: 10),
+            method: 'getCurrentPosition',
+            result: mockPosition.toJson(),
+          );
+
+          try {
+            await GeolocatorApple().getCurrentPosition(
+              locationSettings: const LocationSettings(
+                timeLimit: Duration(milliseconds: 5),
+              ),
+            );
+
+            fail('Expected a TimeoutException and should not reach here.');
+          } on TimeoutException catch (e) {
+            expect(e, isA<TimeoutException>());
+          }
+        },
+      );
     });
 
-    group('getPositionStream: When requesting a stream of position updates',
-        () {
+    group('getPositionStream: When requesting a stream of position updates', () {
       group('And requesting for position update multiple times', () {
         test('Should return the same stream', () {
           final plugin = GeolocatorApple();
           final firstStream = plugin.getPositionStream();
           final secondStream = plugin.getPositionStream();
 
-          expect(
-            identical(firstStream, secondStream),
-            true,
-          );
+          expect(identical(firstStream, secondStream), true);
         });
 
-        test('Should return a new stream when all subscriptions are cancelled',
-            () {
-          final plugin = GeolocatorApple();
+        test(
+          'Should return a new stream when all subscriptions are cancelled',
+          () {
+            final plugin = GeolocatorApple();
 
-          // Get two position streams
-          final firstStream = plugin.getPositionStream();
-          final secondStream = plugin.getPositionStream();
+            // Get two position streams
+            final firstStream = plugin.getPositionStream();
+            final secondStream = plugin.getPositionStream();
 
-          // Streams are the same object
-          expect(firstStream == secondStream, true);
+            // Streams are the same object
+            expect(firstStream == secondStream, true);
 
-          // Add multiple subscriptions
-          StreamSubscription<Position>? firstSubscription =
-              firstStream.listen((event) {});
-          StreamSubscription<Position>? secondSubscription =
-              secondStream.listen((event) {});
+            // Add multiple subscriptions
+            StreamSubscription<Position>? firstSubscription = firstStream
+                .listen((event) {});
+            StreamSubscription<Position>? secondSubscription = secondStream
+                .listen((event) {});
 
-          // Cancel first subscription
-          firstSubscription.cancel();
-          firstSubscription = null;
+            // Cancel first subscription
+            firstSubscription.cancel();
+            firstSubscription = null;
 
-          // Stream is still the same as the first one
-          final cachedStream = plugin.getPositionStream();
-          expect(firstStream == cachedStream, true);
+            // Stream is still the same as the first one
+            final cachedStream = plugin.getPositionStream();
+            expect(firstStream == cachedStream, true);
 
-          // Cancel second subscription
-          secondSubscription.cancel();
-          secondSubscription = null;
+            // Cancel second subscription
+            secondSubscription.cancel();
+            secondSubscription = null;
 
-          // After all listeners have been removed, the next stream
-          // retrieved is a new one.
-          final thirdStream = plugin.getPositionStream();
-          expect(firstStream != thirdStream, true);
-        });
+            // After all listeners have been removed, the next stream
+            // retrieved is a new one.
+            final thirdStream = plugin.getPositionStream();
+            expect(firstStream != thirdStream, true);
+          },
+        );
       });
 
       test('PositionStream can be listened to and can be canceled', () {
@@ -714,8 +723,9 @@ void main() {
         );
 
         var stream = GeolocatorApple().getPositionStream();
-        StreamSubscription<Position>? streamSubscription =
-            stream.listen((event) {});
+        StreamSubscription<Position>? streamSubscription = stream.listen(
+          (event) {},
+        );
 
         streamSubscription.pause();
         expect(streamSubscription.isPaused, true);
@@ -726,90 +736,98 @@ void main() {
       });
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should correctly handle done event', () async {
-        // Arrange
-        final completer = Completer();
-        completer.future.timeout(const Duration(milliseconds: 50),
+        // ignore: lines_longer_than_80_chars
+        'Should correctly handle done event',
+        () async {
+          // Arrange
+          final completer = Completer();
+          completer.future.timeout(
+            const Duration(milliseconds: 50),
             onTimeout: () =>
-                fail('getPositionStream should trigger done and not timeout.'));
-        final streamController =
-            StreamController<Map<String, dynamic>>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+                fail('getPositionStream should trigger done and not timeout.'),
+          );
+          final streamController =
+              StreamController<Map<String, dynamic>>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        GeolocatorApple().getPositionStream().listen(
-              (event) {},
-              onDone: completer.complete,
-            );
+          // Act
+          GeolocatorApple().getPositionStream().listen(
+            (event) {},
+            onDone: completer.complete,
+          );
 
-        await streamController.close();
+          await streamController.close();
 
-        //Assert
-        await completer.future;
-      });
-
-      test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a stream with position updates if permissions are granted',
-          () async {
-        // Arrange
-        final streamController =
-            StreamController<Map<String, dynamic>>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
-
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
-
-        // Emit test events
-        streamController.add(mockPosition.toJson());
-        streamController.add(mockPosition.toJson());
-        streamController.add(mockPosition.toJson());
-
-        // Assert
-        expect(await streamQueue.next, mockPosition);
-        expect(await streamQueue.next, mockPosition);
-        expect(await streamQueue.next, mockPosition);
-
-        // Clean up
-        await streamQueue.cancel();
-        await streamController.close();
-      });
+          //Assert
+          await completer.future;
+        },
+      );
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should continue listening to the stream when exception is thrown ',
-          () async {
-        // Arrange
-        final streamController =
-            StreamController<Map<String, dynamic>>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+        // ignore: lines_longer_than_80_chars
+        'Should receive a stream with position updates if permissions are granted',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<Map<String, dynamic>>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        // Emit test events
-        streamController.add(mockPosition.toJson());
-        streamController.addError(PlatformException(
-            code: 'PERMISSION_DENIED',
-            message: 'Permission denied',
-            details: null));
-        streamController.add(mockPosition.toJson());
+          // Emit test events
+          streamController.add(mockPosition.toJson());
+          streamController.add(mockPosition.toJson());
+          streamController.add(mockPosition.toJson());
 
-        // Assert
-        expect(await streamQueue.next, mockPosition);
-        expect(
+          // Assert
+          expect(await streamQueue.next, mockPosition);
+          expect(await streamQueue.next, mockPosition);
+          expect(await streamQueue.next, mockPosition);
+
+          // Clean up
+          await streamQueue.cancel();
+          await streamController.close();
+        },
+      );
+
+      test(
+        // ignore: lines_longer_than_80_chars
+        'Should continue listening to the stream when exception is thrown ',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<Map<String, dynamic>>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
+
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
+
+          // Emit test events
+          streamController.add(mockPosition.toJson());
+          streamController.addError(
+            PlatformException(
+              code: 'PERMISSION_DENIED',
+              message: 'Permission denied',
+              details: null,
+            ),
+          );
+          streamController.add(mockPosition.toJson());
+
+          // Assert
+          expect(await streamQueue.next, mockPosition);
+          expect(
             streamQueue.next,
             throwsA(
               isA<PermissionDeniedException>().having(
@@ -817,38 +835,43 @@ void main() {
                 'message',
                 'Permission denied',
               ),
-            ));
-        expect(await streamQueue.next, mockPosition);
+            ),
+          );
+          expect(await streamQueue.next, mockPosition);
 
-        // Clean up
-        await streamQueue.cancel();
-        await streamController.close();
-      });
+          // Clean up
+          await streamQueue.cancel();
+          await streamController.close();
+        },
+      );
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a permission denied exception if permission is denied',
-          () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+        // ignore: lines_longer_than_80_chars
+        'Should receive a permission denied exception if permission is denied',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<PlatformException>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'PERMISSION_DENIED',
-            message: 'Permission denied',
-            details: null));
+          // Emit test error
+          streamController.addError(
+            PlatformException(
+              code: 'PERMISSION_DENIED',
+              message: 'Permission denied',
+              details: null,
+            ),
+          );
 
-        // Assert
-        expect(
+          // Assert
+          expect(
             streamQueue.next,
             throwsA(
               isA<PermissionDeniedException>().having(
@@ -856,176 +879,189 @@ void main() {
                 'message',
                 'Permission denied',
               ),
-            ));
+            ),
+          );
 
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
-
-      test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a location service disabled exception if location service is disabled',
-          () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
-
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
-
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'LOCATION_SERVICES_DISABLED',
-            message: 'Location services disabled',
-            details: null));
-
-        // Assert
-        expect(
-            streamQueue.next,
-            throwsA(
-              isA<LocationServiceDisabledException>(),
-            ));
-
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
+          // Clean up
+          streamQueue.cancel();
+          streamController.close();
+        },
+      );
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a already subscribed exception', () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+        // ignore: lines_longer_than_80_chars
+        'Should receive a location service disabled exception if location service is disabled',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<PlatformException>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'PERMISSION_REQUEST_IN_PROGRESS',
-            message: 'A permission request is already in progress',
-            details: null));
+          // Emit test error
+          streamController.addError(
+            PlatformException(
+              code: 'LOCATION_SERVICES_DISABLED',
+              message: 'Location services disabled',
+              details: null,
+            ),
+          );
 
-        // Assert
-        expect(
+          // Assert
+          expect(
             streamQueue.next,
-            throwsA(
-              isA<PermissionRequestInProgressException>(),
-            ));
+            throwsA(isA<LocationServiceDisabledException>()),
+          );
 
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
+          // Clean up
+          streamQueue.cancel();
+          streamController.close();
+        },
+      );
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a already subscribed exception', () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+        // ignore: lines_longer_than_80_chars
+        'Should receive a already subscribed exception',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<PlatformException>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'LOCATION_SUBSCRIPTION_ACTIVE',
-            message: 'Already subscribed to receive a position stream',
-            details: null));
+          // Emit test error
+          streamController.addError(
+            PlatformException(
+              code: 'PERMISSION_REQUEST_IN_PROGRESS',
+              message: 'A permission request is already in progress',
+              details: null,
+            ),
+          );
 
-        // Assert
-        expect(
+          // Assert
+          expect(
             streamQueue.next,
-            throwsA(
-              isA<AlreadySubscribedException>(),
-            ));
+            throwsA(isA<PermissionRequestInProgressException>()),
+          );
 
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
+          // Clean up
+          streamQueue.cancel();
+          streamController.close();
+        },
+      );
 
       test(
-          // ignore: lines_longer_than_80_chars
-          'Should receive a position update exception', () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
+        // ignore: lines_longer_than_80_chars
+        'Should receive a already subscribed exception',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<PlatformException>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream();
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'LOCATION_UPDATE_FAILURE',
-            message: 'A permission request is already in progress',
-            details: null));
+          // Emit test error
+          streamController.addError(
+            PlatformException(
+              code: 'LOCATION_SUBSCRIPTION_ACTIVE',
+              message: 'Already subscribed to receive a position stream',
+              details: null,
+            ),
+          );
 
-        // Assert
-        expect(
-            streamQueue.next,
-            throwsA(
-              isA<PositionUpdateException>(),
-            ));
+          // Assert
+          expect(streamQueue.next, throwsA(isA<AlreadySubscribedException>()));
 
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
+          // Clean up
+          streamQueue.cancel();
+          streamController.close();
+        },
+      );
 
-      test('Should throw a timeout exception when timeLimit is reached',
-          () async {
-        // Arrange
-        final streamController = StreamController<Map<String, dynamic>>();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_updates_apple',
-          stream: streamController.stream,
-        );
-        const expectedArguments = LocationSettings(
-          accuracy: LocationAccuracy.low,
-          distanceFilter: 0,
-        );
+      test(
+        // ignore: lines_longer_than_80_chars
+        'Should receive a position update exception',
+        () async {
+          // Arrange
+          final streamController =
+              StreamController<PlatformException>.broadcast();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
 
-        // Act
-        final positionStream = GeolocatorApple().getPositionStream(
-          locationSettings: LocationSettings(
-            accuracy: expectedArguments.accuracy,
-            timeLimit: const Duration(milliseconds: 5),
-          ),
-        );
-        final streamQueue = StreamQueue(positionStream);
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream();
+          final streamQueue = StreamQueue(positionStream);
 
-        streamController.add(mockPosition.toJson());
+          // Emit test error
+          streamController.addError(
+            PlatformException(
+              code: 'LOCATION_UPDATE_FAILURE',
+              message: 'A permission request is already in progress',
+              details: null,
+            ),
+          );
 
-        await Future.delayed(const Duration(milliseconds: 5));
+          // Assert
+          expect(streamQueue.next, throwsA(isA<PositionUpdateException>()));
 
-        // Assert
-        expect(await streamQueue.next, mockPosition);
-        expect(streamQueue.next, throwsA(isA<TimeoutException>()));
-      });
+          // Clean up
+          streamQueue.cancel();
+          streamController.close();
+        },
+      );
+
+      test(
+        'Should throw a timeout exception when timeLimit is reached',
+        () async {
+          // Arrange
+          final streamController = StreamController<Map<String, dynamic>>();
+          EventChannelMock(
+            channelName: 'flutter.baseflow.com/geolocator_updates_apple',
+            stream: streamController.stream,
+          );
+          const expectedArguments = LocationSettings(
+            accuracy: LocationAccuracy.low,
+            distanceFilter: 0,
+          );
+
+          // Act
+          final positionStream = GeolocatorApple().getPositionStream(
+            locationSettings: LocationSettings(
+              accuracy: expectedArguments.accuracy,
+              timeLimit: const Duration(milliseconds: 5),
+            ),
+          );
+          final streamQueue = StreamQueue(positionStream);
+
+          streamController.add(mockPosition.toJson());
+
+          await Future.delayed(const Duration(milliseconds: 5));
+
+          // Assert
+          expect(await streamQueue.next, mockPosition);
+          expect(streamQueue.next, throwsA(isA<TimeoutException>()));
+        },
+      );
 
       test('Should cleanup the previous stream on timeout exception', () async {
         // Arrange
@@ -1075,90 +1111,98 @@ void main() {
     });
 
     group(
-        // ignore: lines_longer_than_80_chars
-        'getServiceStream: When requesting a stream of location service status updates',
-        () {
-      group('And requesting for location service status updates multiple times',
+      // ignore: lines_longer_than_80_chars
+      'getServiceStream: When requesting a stream of location service status updates',
+      () {
+        group(
+          'And requesting for location service status updates multiple times',
           () {
-        test('Should return the same stream', () {
-          final plugin = GeolocatorApple();
-          final firstStream = plugin.getServiceStatusStream();
-          final secondstream = plugin.getServiceStatusStream();
+            test('Should return the same stream', () {
+              final plugin = GeolocatorApple();
+              final firstStream = plugin.getServiceStatusStream();
+              final secondstream = plugin.getServiceStatusStream();
 
-          expect(
-            identical(firstStream, secondstream),
-            true,
-          );
-        });
-      });
+              expect(identical(firstStream, secondstream), true);
+            });
+          },
+        );
 
-      test(
+        test(
           // ignore: lines_longer_than_80_chars
           'Should receive a stream with location service updates if permissions are granted',
           () async {
-        // Arrange
-        final streamController = StreamController<int>.broadcast();
-        EventChannelMock(
-            channelName:
-                'flutter.baseflow.com/geolocator_service_updates_apple',
-            stream: streamController.stream);
+            // Arrange
+            final streamController = StreamController<int>.broadcast();
+            EventChannelMock(
+              channelName:
+                  'flutter.baseflow.com/geolocator_service_updates_apple',
+              stream: streamController.stream,
+            );
 
-        // Act
-        final locationServiceStream =
-            GeolocatorApple().getServiceStatusStream();
-        final streamQueue = StreamQueue(locationServiceStream);
+            // Act
+            final locationServiceStream = GeolocatorApple()
+                .getServiceStatusStream();
+            final streamQueue = StreamQueue(locationServiceStream);
 
-        // Emit test events
-        streamController.add(0); // disabled value in native enum
-        streamController.add(1); // enabled value in native enum
+            // Emit test events
+            streamController.add(0); // disabled value in native enum
+            streamController.add(1); // enabled value in native enum
 
-        //Assert
-        expect(await streamQueue.next, ServiceStatus.disabled);
-        expect(await streamQueue.next, ServiceStatus.enabled);
+            //Assert
+            expect(await streamQueue.next, ServiceStatus.disabled);
+            expect(await streamQueue.next, ServiceStatus.enabled);
 
-        // Clean up
-        await streamQueue.cancel();
-        await streamController.close();
-      });
+            // Clean up
+            await streamQueue.cancel();
+            await streamController.close();
+          },
+        );
 
-      test(
+        test(
           // ignore: lines_longer_than_80_chars
           'Should receive an exception if android activity is missing',
           () async {
-        // Arrange
-        final streamController =
-            StreamController<PlatformException>.broadcast();
-        EventChannelMock(
-          channelName: 'flutter.baseflow.com/geolocator_service_updates_apple',
-          stream: streamController.stream,
-        );
+            // Arrange
+            final streamController =
+                StreamController<PlatformException>.broadcast();
+            EventChannelMock(
+              channelName:
+                  'flutter.baseflow.com/geolocator_service_updates_apple',
+              stream: streamController.stream,
+            );
 
-        // Act
-        final positionStream = GeolocatorApple().getServiceStatusStream();
-        final streamQueue = StreamQueue(positionStream);
+            // Act
+            final positionStream = GeolocatorApple().getServiceStatusStream();
+            final streamQueue = StreamQueue(positionStream);
 
-        // Emit test error
-        streamController.addError(PlatformException(
-            code: 'ACTIVITY_MISSING',
-            message: 'Activity missing',
-            details: null));
-
-        // Assert
-        expect(
-            streamQueue.next,
-            throwsA(
-              isA<ActivityMissingException>().having(
-                (e) => e.message,
-                'message',
-                'Activity missing',
+            // Emit test error
+            streamController.addError(
+              PlatformException(
+                code: 'ACTIVITY_MISSING',
+                message: 'Activity missing',
+                details: null,
               ),
-            ));
+            );
 
-        // Clean up
-        streamQueue.cancel();
-        streamController.close();
-      });
-    });
+            // Assert
+            expect(
+              streamQueue.next,
+              throwsA(
+                isA<ActivityMissingException>().having(
+                  (e) => e.message,
+                  'message',
+                  'Activity missing',
+                ),
+              ),
+            );
+
+            // Clean up
+            streamQueue.cancel();
+            streamController.close();
+          },
+        );
+      },
+    );
 
     group('openAppSettings: When opening the App settings', () {
       test('Should receive true if the page can be opened', () async {
@@ -1173,10 +1217,7 @@ void main() {
         final hasOpenedAppSettings = await GeolocatorApple().openAppSettings();
 
         // Assert
-        expect(
-          hasOpenedAppSettings,
-          true,
-        );
+        expect(hasOpenedAppSettings, true);
       });
 
       test('Should receive false if an error occurred', () async {
@@ -1191,10 +1232,7 @@ void main() {
         final hasOpenedAppSettings = await GeolocatorApple().openAppSettings();
 
         // Assert
-        expect(
-          hasOpenedAppSettings,
-          false,
-        );
+        expect(hasOpenedAppSettings, false);
       });
     });
 
@@ -1208,14 +1246,11 @@ void main() {
         );
 
         // Act
-        final hasOpenedLocationSettings =
-            await GeolocatorApple().openLocationSettings();
+        final hasOpenedLocationSettings = await GeolocatorApple()
+            .openLocationSettings();
 
         // Assert
-        expect(
-          hasOpenedLocationSettings,
-          true,
-        );
+        expect(hasOpenedLocationSettings, true);
       });
 
       test('Should receive false if an error occurred', () async {
@@ -1227,14 +1262,11 @@ void main() {
         );
 
         // Act
-        final hasOpenedLocationSettings =
-            await GeolocatorApple().openLocationSettings();
+        final hasOpenedLocationSettings = await GeolocatorApple()
+            .openLocationSettings();
 
         // Assert
-        expect(
-          hasOpenedLocationSettings,
-          false,
-        );
+        expect(hasOpenedLocationSettings, false);
       });
     });
   });
