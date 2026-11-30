@@ -35,9 +35,10 @@ class GeolocatorPlugin extends GeolocatorPlatform {
   /// used outside this class.
   @visibleForTesting
   GeolocatorPlugin.private(
-      GeolocationManager geolocation, PermissionsManager permissions)
-      : _geolocation = geolocation,
-        _permissions = permissions;
+    GeolocationManager geolocation,
+    PermissionsManager permissions,
+  ) : _geolocation = geolocation,
+      _permissions = permissions;
 
   /// Returns a [Future] containing a [bool] value indicating whether location
   /// services are enabled on the device.
@@ -49,9 +50,7 @@ class GeolocatorPlugin extends GeolocatorPlatform {
 
   @override
   Future<LocationPermission> checkPermission() async {
-    return await _permissions.query(
-      _permissionQuery,
-    );
+    return await _permissions.query(_permissionQuery);
   }
 
   @override
@@ -65,9 +64,7 @@ class GeolocatorPlugin extends GeolocatorPlatform {
   }
 
   @override
-  Future<Position> getLastKnownPosition({
-    bool forceLocationManager = false,
-  }) =>
+  Future<Position> getLastKnownPosition({bool forceLocationManager = false}) =>
       throw _unsupported('getLastKnownPosition');
 
   @override
@@ -75,49 +72,50 @@ class GeolocatorPlugin extends GeolocatorPlatform {
     LocationSettings? locationSettings,
   }) async {
     final result = await _geolocation.getCurrentPosition(
-        enableHighAccuracy: _enableHighAccuracy(locationSettings?.accuracy),
-        timeout: locationSettings?.timeLimit,
-        maximumAge: locationSettings is WebSettings
-            ? locationSettings.maximumAge
-            : null);
+      enableHighAccuracy: _enableHighAccuracy(locationSettings?.accuracy),
+      timeout: locationSettings?.timeLimit,
+      maximumAge: locationSettings is WebSettings
+          ? locationSettings.maximumAge
+          : null,
+    );
 
     return result;
   }
 
   @override
-  Stream<Position> getPositionStream({
-    LocationSettings? locationSettings,
-  }) {
+  Stream<Position> getPositionStream({LocationSettings? locationSettings}) {
     Position? previousPosition;
 
     return _geolocation
         .watchPosition(
-            enableHighAccuracy: _enableHighAccuracy(locationSettings?.accuracy),
-            timeout: locationSettings?.timeLimit,
-            maximumAge: locationSettings is WebSettings
-                ? locationSettings.maximumAge
-                : null)
+          enableHighAccuracy: _enableHighAccuracy(locationSettings?.accuracy),
+          timeout: locationSettings?.timeLimit,
+          maximumAge: locationSettings is WebSettings
+              ? locationSettings.maximumAge
+              : null,
+        )
         .skipWhile((geoposition) {
-      if (locationSettings?.distanceFilter == 0 ||
-          locationSettings?.distanceFilter == null) {
-        return false;
-      }
+          if (locationSettings?.distanceFilter == 0 ||
+              locationSettings?.distanceFilter == null) {
+            return false;
+          }
 
-      double distance = 0;
+          double distance = 0;
 
-      if (previousPosition != null) {
-        distance = distanceBetween(
-            previousPosition!.latitude,
-            previousPosition!.longitude,
-            geoposition.latitude,
-            geoposition.longitude);
-      } else {
-        return false;
-      }
+          if (previousPosition != null) {
+            distance = distanceBetween(
+              previousPosition!.latitude,
+              previousPosition!.longitude,
+              geoposition.latitude,
+              geoposition.longitude,
+            );
+          } else {
+            return false;
+          }
 
-      previousPosition = geoposition;
-      return distance < locationSettings!.distanceFilter;
-    });
+          previousPosition = geoposition;
+          return distance < locationSettings!.distanceFilter;
+        });
   }
 
   @override
@@ -149,8 +147,6 @@ class GeolocatorPlugin extends GeolocatorPlatform {
   }
 
   UnsupportedError _unsupported(String method) {
-    return UnsupportedError(
-      '$method is not supported on the web platform.',
-    );
+    return UnsupportedError('$method is not supported on the web platform.');
   }
 }

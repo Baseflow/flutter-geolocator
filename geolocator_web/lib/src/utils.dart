@@ -36,7 +36,8 @@ LocationPermission toLocationPermission(String? webPermission) {
       return LocationPermission.deniedForever;
     default:
       throw ArgumentError(
-          '$webPermission cannot be converted to a LocationPermission.');
+        '$webPermission cannot be converted to a LocationPermission.',
+      );
   }
 }
 
