@@ -5,12 +5,18 @@ import 'package:geolocator_linux/src/geoclue_x.dart';
 
 void main() {
   test('GeoClueLocationAccuracyStatus extension', () async {
-    expect(GeoClueAccuracyLevel.none.toStatus(),
-        equals(LocationAccuracyStatus.unknown));
-    expect(GeoClueAccuracyLevel.exact.toStatus(),
-        equals(LocationAccuracyStatus.precise));
-    expect(GeoClueAccuracyLevel.city.toStatus(),
-        equals(LocationAccuracyStatus.reduced));
+    expect(
+      GeoClueAccuracyLevel.none.toStatus(),
+      equals(LocationAccuracyStatus.unknown),
+    );
+    expect(
+      GeoClueAccuracyLevel.exact.toStatus(),
+      equals(LocationAccuracyStatus.precise),
+    );
+    expect(
+      GeoClueAccuracyLevel.city.toStatus(),
+      equals(LocationAccuracyStatus.reduced),
+    );
   });
 
   test('GeoCluePosition extension', () async {
@@ -19,20 +25,34 @@ void main() {
   });
 
   test('GeoClueLocationAccuracy extension', () async {
-    expect(LocationAccuracy.reduced.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.country));
-    expect(LocationAccuracy.lowest.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.country));
-    expect(LocationAccuracy.low.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.city));
-    expect(LocationAccuracy.medium.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.neighborhood));
-    expect(LocationAccuracy.high.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.street));
-    expect(LocationAccuracy.best.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.exact));
-    expect(LocationAccuracy.bestForNavigation.toGeoClueAccuracyLevel(),
-        equals(GeoClueAccuracyLevel.exact));
+    expect(
+      LocationAccuracy.reduced.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.country),
+    );
+    expect(
+      LocationAccuracy.lowest.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.country),
+    );
+    expect(
+      LocationAccuracy.low.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.city),
+    );
+    expect(
+      LocationAccuracy.medium.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.neighborhood),
+    );
+    expect(
+      LocationAccuracy.high.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.street),
+    );
+    expect(
+      LocationAccuracy.best.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.exact),
+    );
+    expect(
+      LocationAccuracy.bestForNavigation.toGeoClueAccuracyLevel(),
+      equals(GeoClueAccuracyLevel.exact),
+    );
   });
 }
 
