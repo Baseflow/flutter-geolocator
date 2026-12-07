@@ -39,159 +39,156 @@ void main() {
     });
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of checkPermission should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of checkPermission should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.checkPermission,
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(geolocatorPlatform.checkPermission, throwsUnimplementedError);
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of requestPermission should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of requestPermission should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.requestPermission,
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(geolocatorPlatform.requestPermission, throwsUnimplementedError);
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of isLocationServiceDisabled should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of isLocationServiceDisabled should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.isLocationServiceEnabled,
-        throwsUnimplementedError,
-      );
-    });
-
-    test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of requestTemporaryAccuracy should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
-
-      // Act & Assert
-      expect(
-        geolocatorPlatform.requestTemporaryFullAccuracy(
-            purposeKey: 'purposeKey'),
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(
+          geolocatorPlatform.isLocationServiceEnabled,
+          throwsUnimplementedError,
+        );
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of getCurrentPosition should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of requestTemporaryAccuracy should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.getCurrentPosition,
-        throwsUnimplementedError,
-      );
-    });
-
-    test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of getLastKnownPosition should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
-
-      // Act & Assert
-      expect(
-        geolocatorPlatform.getLastKnownPosition,
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(
+          geolocatorPlatform.requestTemporaryFullAccuracy(
+            purposeKey: 'purposeKey',
+          ),
+          throwsUnimplementedError,
+        );
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of getLocationAccuracy should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of getCurrentPosition should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.getLocationAccuracy(),
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(geolocatorPlatform.getCurrentPosition, throwsUnimplementedError);
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of getServiceStatusStream should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of getLastKnownPosition should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.getServiceStatusStream,
-        throwsUnimplementedError,
-      );
-    });
-
-    test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of getPositionStream should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
-
-      // Act & Assert
-      expect(
-        geolocatorPlatform.getPositionStream,
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(
+          geolocatorPlatform.getLastKnownPosition,
+          throwsUnimplementedError,
+        );
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of openAppSettings should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of getLocationAccuracy should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.openAppSettings(),
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(
+          geolocatorPlatform.getLocationAccuracy(),
+          throwsUnimplementedError,
+        );
+      },
+    );
 
     test(
-        // ignore: lines_longer_than_80_chars
-        'Default implementation of openLocationSettings should throw unimplemented error',
-        () {
-      // Arrange
-      final geolocatorPlatform = ExtendsGeolocatorPlatform();
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of getServiceStatusStream should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
-      // Act & Assert
-      expect(
-        geolocatorPlatform.openLocationSettings(),
-        throwsUnimplementedError,
-      );
-    });
+        // Act & Assert
+        expect(
+          geolocatorPlatform.getServiceStatusStream,
+          throwsUnimplementedError,
+        );
+      },
+    );
+
+    test(
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of getPositionStream should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
+
+        // Act & Assert
+        expect(geolocatorPlatform.getPositionStream, throwsUnimplementedError);
+      },
+    );
+
+    test(
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of openAppSettings should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
+
+        // Act & Assert
+        expect(geolocatorPlatform.openAppSettings(), throwsUnimplementedError);
+      },
+    );
+
+    test(
+      // ignore: lines_longer_than_80_chars
+      'Default implementation of openLocationSettings should throw unimplemented error',
+      () {
+        // Arrange
+        final geolocatorPlatform = ExtendsGeolocatorPlatform();
+
+        // Act & Assert
+        expect(
+          geolocatorPlatform.openLocationSettings(),
+          throwsUnimplementedError,
+        );
+      },
+    );
   });
 
   group('distanceBetween: When requesting the distance between points', () {
@@ -201,7 +198,11 @@ void main() {
       final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
       final distance = geolocatorPlatform.distanceBetween(
-          latitude, longitude, latitude, longitude);
+        latitude,
+        longitude,
+        latitude,
+        longitude,
+      );
 
       expect(distance, 0.0);
     });
@@ -214,10 +215,18 @@ void main() {
       final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
       final firstDistance = geolocatorPlatform.distanceBetween(
-          startLatitude, startLongitude, endLatitude, endLongitude);
+        startLatitude,
+        startLongitude,
+        endLatitude,
+        endLongitude,
+      );
 
       final reversedDistance = geolocatorPlatform.distanceBetween(
-          endLatitude, endLongitude, startLatitude, startLongitude);
+        endLatitude,
+        endLongitude,
+        startLatitude,
+        startLongitude,
+      );
 
       expect(firstDistance, isNonNegative);
       expect(reversedDistance, isNonNegative);
@@ -232,12 +241,13 @@ void main() {
       final geolocatorPlatform = ExtendsGeolocatorPlatform();
 
       final distance = geolocatorPlatform.distanceBetween(
-          startLatitude, startLongitude, endLatitude, endLongitude);
-
-      expect(
-        distance,
-        expectedDistance,
+        startLatitude,
+        startLongitude,
+        endLatitude,
+        endLongitude,
       );
+
+      expect(distance, expectedDistance);
     });
   });
 
@@ -345,7 +355,6 @@ class MockGeolocatorPlatform extends Mock
     with
         // ignore: prefer_mixin
         MockPlatformInterfaceMixin
-    implements
-        GeolocatorPlatform {}
+    implements GeolocatorPlatform {}
 
 class ExtendsGeolocatorPlatform extends GeolocatorPlatform {}

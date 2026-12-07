@@ -3,18 +3,19 @@ import 'package:geolocator_platform_interface/geolocator_platform_interface.dart
 
 void main() {
   test(
-      'valueToConvert: Should return the value that should have been converted',
-      () {
-    // Arrange
-    const expected = 5;
-    const exception = InvalidPermissionException(expected);
+    'valueToConvert: Should return the value that should have been converted',
+    () {
+      // Arrange
+      const expected = 5;
+      const exception = InvalidPermissionException(expected);
 
-    // Act
-    final actual = exception.valueToConvert;
+      // Act
+      final actual = exception.valueToConvert;
 
-    // Assert
-    expect(actual, expected);
-  });
+      // Assert
+      expect(actual, expected);
+    },
+  );
 
   test('toString: Should return a description of the exception', () {
     // Arrange

@@ -20,5 +20,5 @@ enum LocationPermission {
   /// Permission status cannot be determined. This permission is only
   /// returned by the `Geolocator.checkPermission()` method on the web platform
   /// for browsers that did not implement the Permission API (see https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API).
-  unableToDetermine
+  unableToDetermine,
 }

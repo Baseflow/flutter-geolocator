@@ -1,3 +1,7 @@
+## 5.3.0
+
+- Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
 ## 5.2.1
 
 - Fixes the position updates `EventChannel` being unregistered when the plugin is detached from

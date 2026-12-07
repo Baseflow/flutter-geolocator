@@ -13,17 +13,19 @@ void main() {
     expect(actual, expected);
   });
 
-  test('toLocationPermission: Should return deniedForever when 1 is supplied',
-      () {
-    // Arrange
-    const expected = LocationPermission.deniedForever;
+  test(
+    'toLocationPermission: Should return deniedForever when 1 is supplied',
+    () {
+      // Arrange
+      const expected = LocationPermission.deniedForever;
 
-    // Act
-    final actual = 1.toLocationPermission();
+      // Act
+      final actual = 1.toLocationPermission();
 
-    // Assert
-    expect(actual, expected);
-  });
+      // Assert
+      expect(actual, expected);
+    },
+  );
 
   test('toLocationPermission: Should return whileInUse when 2 is supplied', () {
     // Arrange
@@ -48,11 +50,11 @@ void main() {
   });
 
   test(
-      // ignore: lines_longer_than_80_chars
-      'toLocationPermission: Should throw an InvalidPermissionException when an illegal value is supplied',
-      () {
-    // Act & Assert
-    expect(
+    // ignore: lines_longer_than_80_chars
+    'toLocationPermission: Should throw an InvalidPermissionException when an illegal value is supplied',
+    () {
+      // Act & Assert
+      expect(
         () => 4.toLocationPermission(),
         throwsA(
           isA<InvalidPermissionException>().having(
@@ -60,6 +62,8 @@ void main() {
             'Value should match the value trying to convert.',
             4,
           ),
-        ));
-  });
+        ),
+      );
+    },
+  );
 }

@@ -36,9 +36,6 @@ class LocationSettings {
 
   /// Serializes the [PlatformSpecificSettings] to a map message
   Map<String, dynamic> toJson() {
-    return {
-      'accuracy': accuracy.index,
-      'distanceFilter': distanceFilter,
-    };
+    return {'accuracy': accuracy.index, 'distanceFilter': distanceFilter};
   }
 }
