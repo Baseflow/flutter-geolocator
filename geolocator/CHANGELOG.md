@@ -1,6 +1,7 @@
 ## 14.2.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+- Updates the platform implementations to the releases that require Dart 3.12 and Flutter 3.44: `geolocator_platform_interface` 4.5.0, `geolocator_android` 5.3.0, `geolocator_apple` 2.5.0, `geolocator_web` 4.2.0, `geolocator_windows` 0.3.0 and `geolocator_linux` 0.3.0.
 
 ## 14.1.2
 
