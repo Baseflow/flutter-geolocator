@@ -1,6 +1,7 @@
 ## 5.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+- Fixes a crash caused by `PermissionManager` calling `result.success()` or `result.error()` after the `MethodChannel.Result` has already been replied to, which throws an `IllegalStateException` on Android.
 
 ## 5.2.1
 
