@@ -1,3 +1,7 @@
+## 14.2.0
+
+- Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
 ## 14.1.2
 
 - Updates the "Location accuracy" section of the README to describe the Android behaviour of `getLocationAccuracy()`: it returns `LocationAccuracyStatus.reduced` when only `ACCESS_COARSE_LOCATION` is granted, and throws a `PlatformException` with the code `PERMISSION_DENIED` when no location permission has been granted. Resolves [#1528](https://github.com/Baseflow/flutter-geolocator/issues/1528).
