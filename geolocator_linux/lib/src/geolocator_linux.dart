@@ -8,9 +8,10 @@ import 'geoclue_x.dart';
 import 'geolocator_gnome.dart';
 
 class GeolocatorLinux extends GeolocatorPlatform {
-  static Future<void> registerWith(
-      {GeoClueManager? geoClueManager,
-      Map<String, String>? platformEnvironment}) async {
+  static Future<void> registerWith({
+    GeoClueManager? geoClueManager,
+    Map<String, String>? platformEnvironment,
+  }) async {
     final GeoClueManager manager = geoClueManager ?? GeoClueManager();
     final Map<String, String> environment =
         platformEnvironment ?? Platform.environment;

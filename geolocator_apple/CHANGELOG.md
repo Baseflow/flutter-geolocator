@@ -1,3 +1,7 @@
+## 2.5.0
+
+* Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
 ## 2.4.4
 
 * Fixes a crash (`EXC_BAD_ACCESS`) when the service status stream is cancelled while a location authorization change is being delivered. The status is read off the main thread before it is sent to Dart; if `getServiceStatusStream()` was cancelled in between, the plugin called the event sink after it had been cleared. Such an event is now dropped.

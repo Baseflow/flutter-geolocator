@@ -38,8 +38,11 @@ class HtmlGeolocationManager implements GeolocationManager {
         ),
       );
     } catch (e) {
-      completer.completeError(const PositionUpdateException(
-          "Something went wrong while getting current position"));
+      completer.completeError(
+        const PositionUpdateException(
+          "Something went wrong while getting current position",
+        ),
+      );
     }
 
     return completer.future;
@@ -53,11 +56,12 @@ class HtmlGeolocationManager implements GeolocationManager {
   }) {
     int? watchId;
     StreamController<Position> controller = StreamController<Position>(
-        sync: true,
-        onCancel: () {
-          assert(watchId != null);
-          _geolocation.clearWatch(watchId!);
-        });
+      sync: true,
+      onCancel: () {
+        assert(watchId != null);
+        _geolocation.clearWatch(watchId!);
+      },
+    );
 
     controller.onListen = () {
       assert(watchId == null);

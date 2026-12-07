@@ -48,12 +48,11 @@ class AppleSettings extends LocationSettings {
   /// Returns a JSON representation of this class.
   @override
   Map<String, dynamic> toJson() {
-    return super.toJson()
-      ..addAll({
-        'pauseLocationUpdatesAutomatically': pauseLocationUpdatesAutomatically,
-        'activityType': activityType.index,
-        'showBackgroundLocationIndicator': showBackgroundLocationIndicator,
-        'allowBackgroundLocationUpdates': allowBackgroundLocationUpdates,
-      });
+    return super.toJson()..addAll({
+      'pauseLocationUpdatesAutomatically': pauseLocationUpdatesAutomatically,
+      'activityType': activityType.index,
+      'showBackgroundLocationIndicator': showBackgroundLocationIndicator,
+      'allowBackgroundLocationUpdates': allowBackgroundLocationUpdates,
+    });
   }
 }
