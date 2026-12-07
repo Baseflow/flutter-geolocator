@@ -1,3 +1,7 @@
+## 5.2.2
+
+- Fixes a crash caused by `PermissionManager` calling `result.success()` or `result.error()` after the `MethodChannel.Result` has already been replied to, which throws an `IllegalStateException` on Android.
+
 ## 5.2.1
 
 - Fixes the position updates `EventChannel` being unregistered when the plugin is detached from
