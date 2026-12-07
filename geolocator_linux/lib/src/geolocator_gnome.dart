@@ -6,7 +6,7 @@ import 'geolocator_linux.dart';
 
 class GeolocatorGnome extends GeolocatorLinux {
   GeolocatorGnome(super.manager, {GSettings? settings})
-      : _settings = settings ?? GSettings('org.gnome.system.location');
+    : _settings = settings ?? GSettings('org.gnome.system.location');
 
   final GSettings _settings;
 
@@ -25,9 +25,10 @@ class GeolocatorGnome extends GeolocatorLinux {
   }
 
   @override
-  Future<bool> openLocationSettings(
-      {String dbusRemoteName = 'Settings',
-      DBusRemoteObject? dBusRemoteSettingsInject}) async {
+  Future<bool> openLocationSettings({
+    String dbusRemoteName = 'Settings',
+    DBusRemoteObject? dBusRemoteSettingsInject,
+  }) async {
     final DBusClient session;
     try {
       session = DBusClient.session();
@@ -36,31 +37,28 @@ class GeolocatorGnome extends GeolocatorLinux {
     }
 
     try {
-      final DBusRemoteObject dBusRemoteSettings = dBusRemoteSettingsInject ??
+      final DBusRemoteObject dBusRemoteSettings =
+          dBusRemoteSettingsInject ??
           DBusRemoteObject(
             session,
             name: 'org.gnome.$dbusRemoteName',
             path: DBusObjectPath('/org/gnome/$dbusRemoteName'),
           );
 
-      await dBusRemoteSettings.callMethod(
-        'org.gtk.Actions',
-        'Activate',
-        [
-          const DBusString('launch-panel'),
-          DBusArray.variant([
-            DBusStruct([const DBusString('location'), DBusArray.variant([])]),
-          ]),
-          DBusDict.stringVariant({}),
-        ],
-        replySignature: DBusSignature.empty,
-      );
+      await dBusRemoteSettings.callMethod('org.gtk.Actions', 'Activate', [
+        const DBusString('launch-panel'),
+        DBusArray.variant([
+          DBusStruct([const DBusString('location'), DBusArray.variant([])]),
+        ]),
+        DBusDict.stringVariant({}),
+      ], replySignature: DBusSignature.empty);
       return true;
     } on DBusServiceUnknownException {
       if (dbusRemoteName == 'ControlCenter') return false;
       return await openLocationSettings(
-          dbusRemoteName: 'ControlCenter',
-          dBusRemoteSettingsInject: dBusRemoteSettingsInject);
+        dbusRemoteName: 'ControlCenter',
+        dBusRemoteSettingsInject: dBusRemoteSettingsInject,
+      );
     } on Exception {
       return false;
     } finally {
