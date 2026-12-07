@@ -28,8 +28,8 @@ Conduct](CODE_OF_CONDUCT.md) (report unacceptable behavior to
 - A working Flutter SDK installation, stable channel. **No workflow pins a
   version.** Every workflow installs Flutter with `subosito/flutter-action` at
   `channel: 'stable'`, so CI runs whatever stable resolves to on the day. The
-  committed floor is the pubspec constraint: `sdk: ^3.5.0` in every package, with
-  Flutter floors that differ per package.
+  committed floor is the pubspec constraint: `sdk: ^3.12.0` and
+  `flutter: ">=3.44.0"` in every package.
 - For `geolocator_apple` and the app-facing iOS build, access to a Mac
 - Android builds require JDK 17
 - Chrome, to run the web package's tests locally
