@@ -31,15 +31,20 @@ void main() {
   test('convertPositionError returns the correct exception', () {
     web.GeolocationPositionError createError(int code) {
       return createJSInteropWrapper<MockGeolocationPositionError>(
-              MockGeolocationPositionError(code: code, message: 'message'))
+            MockGeolocationPositionError(code: code, message: 'message'),
+          )
           as web.GeolocationPositionError;
     }
 
     expect(
-        convertPositionError(createError(1)), isA<PermissionDeniedException>());
+      convertPositionError(createError(1)),
+      isA<PermissionDeniedException>(),
+    );
 
     expect(
-        convertPositionError(createError(2)), isA<PositionUpdateException>());
+      convertPositionError(createError(2)),
+      isA<PositionUpdateException>(),
+    );
 
     expect(convertPositionError(createError(3)), isA<TimeoutException>());
 

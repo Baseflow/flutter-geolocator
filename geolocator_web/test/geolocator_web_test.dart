@@ -11,23 +11,21 @@ import 'package:mockito/mockito.dart';
 import 'geolocator_web_test.mocks.dart';
 
 List<Position> get mockPositions => List.of(() sync* {
-      for (var i = 0; i < 5; i++) {
-        yield Position(
-            latitude: 52.2669748 + i * 0.00005,
-            longitude: 6.8240281,
-            timestamp: DateTime.fromMillisecondsSinceEpoch(
-              500,
-              isUtc: true,
-            ),
-            altitude: 3000.0,
-            altitudeAccuracy: 0.0,
-            accuracy: 0.0,
-            heading: 0.0,
-            headingAccuracy: 0.0,
-            speed: 0.0,
-            speedAccuracy: 0.0);
-      }
-    }());
+  for (var i = 0; i < 5; i++) {
+    yield Position(
+      latitude: 52.2669748 + i * 0.00005,
+      longitude: 6.8240281,
+      timestamp: DateTime.fromMillisecondsSinceEpoch(500, isUtc: true),
+      altitude: 3000.0,
+      altitudeAccuracy: 0.0,
+      accuracy: 0.0,
+      heading: 0.0,
+      headingAccuracy: 0.0,
+      speed: 0.0,
+      speedAccuracy: 0.0,
+    );
+  }
+}());
 
 @GenerateNiceMocks([
   MockSpec<GeolocationManager>(),
@@ -42,16 +40,22 @@ void main() {
     mockGeolocationManager = MockGeolocationManager();
     mockPermissionsManager = MockPermissionsManager();
     geolocatorPlugin = GeolocatorPlugin.private(
-        mockGeolocationManager, mockPermissionsManager);
+      mockGeolocationManager,
+      mockPermissionsManager,
+    );
 
-    when(mockGeolocationManager.getCurrentPosition(
-            enableHighAccuracy: anyNamed('enableHighAccuracy'),
-            timeout: anyNamed('timeout')))
-        .thenAnswer((_) async => mockPositions.first);
-    when(mockGeolocationManager.watchPosition(
-            enableHighAccuracy: anyNamed('enableHighAccuracy'),
-            timeout: anyNamed('timeout')))
-        .thenAnswer((_) => Stream.fromIterable(mockPositions));
+    when(
+      mockGeolocationManager.getCurrentPosition(
+        enableHighAccuracy: anyNamed('enableHighAccuracy'),
+        timeout: anyNamed('timeout'),
+      ),
+    ).thenAnswer((_) async => mockPositions.first);
+    when(
+      mockGeolocationManager.watchPosition(
+        enableHighAccuracy: anyNamed('enableHighAccuracy'),
+        timeout: anyNamed('timeout'),
+      ),
+    ).thenAnswer((_) => Stream.fromIterable(mockPositions));
   });
 
   group('Permission methods', () {
@@ -73,7 +77,8 @@ void main() {
   group('getCurrentPosition method', () {
     test('getCurrentPosition should return a valid position', () async {
       final position = await geolocatorPlugin.getCurrentPosition(
-          locationSettings: const LocationSettings());
+        locationSettings: const LocationSettings(),
+      );
       expect(position, mockPositions.first);
     });
   });
@@ -81,7 +86,8 @@ void main() {
   group('getPositionStream method', () {
     test('getPositionStream should return all mocked positions', () {
       final positionsStream = geolocatorPlugin.getPositionStream(
-          locationSettings: const LocationSettings());
+        locationSettings: const LocationSettings(),
+      );
 
       expect(positionsStream, emitsInOrder(mockPositions));
     });
@@ -90,26 +96,22 @@ void main() {
       final mockPositionsForFilter = List.of(() sync* {
         for (var i = 0; i < 3; i++) {
           yield Position(
-              latitude: 52.2669748 + i * 0.00005,
-              longitude: 6.8240281,
-              timestamp: DateTime.fromMillisecondsSinceEpoch(
-                500,
-                isUtc: true,
-              ),
-              altitude: 3000.0,
-              altitudeAccuracy: 0.0,
-              accuracy: 0.0,
-              heading: 0.0,
-              headingAccuracy: 0.0,
-              speed: 0.0,
-              speedAccuracy: 0.0);
+            latitude: 52.2669748 + i * 0.00005,
+            longitude: 6.8240281,
+            timestamp: DateTime.fromMillisecondsSinceEpoch(500, isUtc: true),
+            altitude: 3000.0,
+            altitudeAccuracy: 0.0,
+            accuracy: 0.0,
+            heading: 0.0,
+            headingAccuracy: 0.0,
+            speed: 0.0,
+            speedAccuracy: 0.0,
+          );
         }
       }());
 
       final positionsStream = geolocatorPlugin.getPositionStream(
-        locationSettings: const LocationSettings(
-          distanceFilter: 7,
-        ),
+        locationSettings: const LocationSettings(distanceFilter: 7),
       );
 
       expect(positionsStream, emitsInOrder(mockPositionsForFilter));
@@ -118,23 +120,31 @@ void main() {
 
   group('Unsupported exceptions', () {
     test('getLastKnownPosition throws unsupported exception', () async {
-      expect(geolocatorPlugin.getLastKnownPosition,
-          throwsA(isA<UnsupportedError>()));
+      expect(
+        geolocatorPlugin.getLastKnownPosition,
+        throwsA(isA<UnsupportedError>()),
+      );
     });
 
     test('openAppSettings throws unsupported exception', () async {
       expect(
-          geolocatorPlugin.openAppSettings, throwsA(isA<UnsupportedError>()));
+        geolocatorPlugin.openAppSettings,
+        throwsA(isA<UnsupportedError>()),
+      );
     });
 
     test('openLocationSettings throws unsupported exception', () async {
-      expect(geolocatorPlugin.openLocationSettings,
-          throwsA(isA<UnsupportedError>()));
+      expect(
+        geolocatorPlugin.openLocationSettings,
+        throwsA(isA<UnsupportedError>()),
+      );
     });
 
     test('getServiceStatusStream throws unsupported exception', () async {
-      expect(geolocatorPlugin.getServiceStatusStream,
-          throwsA(isA<UnsupportedError>()));
+      expect(
+        geolocatorPlugin.getServiceStatusStream,
+        throwsA(isA<UnsupportedError>()),
+      );
     });
   });
 }
