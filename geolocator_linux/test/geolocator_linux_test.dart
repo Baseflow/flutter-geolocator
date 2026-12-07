@@ -25,26 +25,30 @@ void main() {
 
   test('registerWith', () async {
     await GeolocatorLinux.registerWith(
-        geoClueManager: MockGeoClueManager(),
-        platformEnvironment: <String, String>{});
+      geoClueManager: MockGeoClueManager(),
+      platformEnvironment: <String, String>{},
+    );
     expect(GeolocatorPlatform.instance, isA<GeolocatorLinux>());
 
     await GeolocatorLinux.registerWith(
-        geoClueManager: MockGeoClueManager(),
-        platformEnvironment: {'XDG_CURRENT_DESKTOP': 'ubuntu:unity'});
+      geoClueManager: MockGeoClueManager(),
+      platformEnvironment: {'XDG_CURRENT_DESKTOP': 'ubuntu:unity'},
+    );
     expect(GeolocatorPlatform.instance, isA<GeolocatorLinux>());
 
     await GeolocatorLinux.registerWith(
-        geoClueManager: MockGeoClueManager(),
-        platformEnvironment: {'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME'});
+      geoClueManager: MockGeoClueManager(),
+      platformEnvironment: {'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME'},
+    );
     expect(GeolocatorPlatform.instance, isA<GeolocatorGnome>());
 
     await GeolocatorLinux.registerWith(
-        geoClueManager: MockGeoClueManager(),
-        platformEnvironment: {
-          'XDG_CURRENT_DESKTOP': 'ubuntu:KDE',
-          'GNOME_SHELL_SESSION_MODE': 'ubuntu'
-        });
+      geoClueManager: MockGeoClueManager(),
+      platformEnvironment: {
+        'XDG_CURRENT_DESKTOP': 'ubuntu:KDE',
+        'GNOME_SHELL_SESSION_MODE': 'ubuntu',
+      },
+    );
     expect(GeolocatorPlatform.instance, isA<GeolocatorGnome>());
   });
 
@@ -59,11 +63,14 @@ void main() {
     expect(await locator.getCurrentPosition(), equals(dummyPosition));
 
     LocationSettings locationSettings = const LocationSettings(
-        accuracy: LocationAccuracy.best,
-        distanceFilter: 0,
-        timeLimit: Duration(seconds: 10));
-    expect(await locator.getCurrentPosition(locationSettings: locationSettings),
-        equals(dummyPosition));
+      accuracy: LocationAccuracy.best,
+      distanceFilter: 0,
+      timeLimit: Duration(seconds: 10),
+    );
+    expect(
+      await locator.getCurrentPosition(locationSettings: locationSettings),
+      equals(dummyPosition),
+    );
   });
 
   test('get last known position', () async {
@@ -82,16 +89,22 @@ void main() {
     final locator = GeolocatorLinux(manager);
 
     when(manager.availableAccuracyLevel).thenReturn(GeoClueAccuracyLevel.none);
-    expect(await locator.getLocationAccuracy(),
-        equals(LocationAccuracyStatus.unknown));
+    expect(
+      await locator.getLocationAccuracy(),
+      equals(LocationAccuracyStatus.unknown),
+    );
 
     when(manager.availableAccuracyLevel).thenReturn(GeoClueAccuracyLevel.city);
-    expect(await locator.getLocationAccuracy(),
-        equals(LocationAccuracyStatus.reduced));
+    expect(
+      await locator.getLocationAccuracy(),
+      equals(LocationAccuracyStatus.reduced),
+    );
 
     when(manager.availableAccuracyLevel).thenReturn(GeoClueAccuracyLevel.exact);
-    expect(await locator.getLocationAccuracy(),
-        equals(LocationAccuracyStatus.precise));
+    expect(
+      await locator.getLocationAccuracy(),
+      equals(LocationAccuracyStatus.precise),
+    );
   });
 
   test('position stream', () async {
@@ -121,13 +134,15 @@ void main() {
     locationUpdated.add(dummyLocation);
 
     LocationSettings locationSettings = const LocationSettings(
-        accuracy: LocationAccuracy.best,
-        distanceFilter: 0,
-        timeLimit: Duration(seconds: 10));
+      accuracy: LocationAccuracy.best,
+      distanceFilter: 0,
+      timeLimit: Duration(seconds: 10),
+    );
 
     await expectLater(
-        locator.getPositionStream(locationSettings: locationSettings),
-        emits(dummyPosition));
+      locator.getPositionStream(locationSettings: locationSettings),
+      emits(dummyPosition),
+    );
   });
 
   test('is location service enabled', () async {
@@ -142,7 +157,9 @@ void main() {
 
     final locator = GeolocatorLinux(manager);
     await expectLater(
-        await locator.checkPermission(), LocationPermission.unableToDetermine);
+      await locator.checkPermission(),
+      LocationPermission.unableToDetermine,
+    );
   });
 }
 
