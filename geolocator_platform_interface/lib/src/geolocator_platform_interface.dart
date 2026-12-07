@@ -44,9 +44,7 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// if this is the case the `LocationPermission.unableToDetermine` is returned
   /// as the plugin cannot determine the if permissions are granted or denied.
   Future<LocationPermission> checkPermission() {
-    throw UnimplementedError(
-      'checkPermission() has not been implemented.',
-    );
+    throw UnimplementedError('checkPermission() has not been implemented.');
   }
 
   /// Request permission to access the location of the device.
@@ -79,9 +77,7 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// When no position is available, null is returned.
   /// Throws a [PermissionDeniedException] when trying to request the device's
   /// location when the user denied access.
-  Future<Position?> getLastKnownPosition({
-    bool forceLocationManager = false,
-  }) {
+  Future<Position?> getLastKnownPosition({bool forceLocationManager = false}) {
     throw UnimplementedError(
       'getLastKnownPosition() has not been implemented.',
     );
@@ -120,9 +116,7 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// [LocationAccuracy.high]+ -> [PRIORITY_HIGH_ACCURACY](https://developers.google.com/android/reference/com/google/android/gms/location/Priority#public-static-final-int-priority_high_accuracy):
   /// Requests a tradeoff that favors highly accurate locations at the possible
   /// expense of additional power usage.
-  Future<Position> getCurrentPosition({
-    LocationSettings? locationSettings,
-  }) {
+  Future<Position> getCurrentPosition({LocationSettings? locationSettings}) {
     throw UnimplementedError('getCurrentPosition() has not been implemented.');
   }
 
@@ -132,7 +126,8 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// location service is enabled or disabled.
   Stream<ServiceStatus> getServiceStatusStream() {
     throw UnimplementedError(
-        'getServiceStatusStream() has not been implemented.');
+      'getServiceStatusStream() has not been implemented.',
+    );
   }
 
   /// Fires whenever the location changes inside the bounds of the
@@ -166,9 +161,7 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// location when the user denied access.
   /// Throws a [LocationServiceDisabledException] when the user allowed access,
   /// but the location services of the device are disabled.
-  Stream<Position> getPositionStream({
-    LocationSettings? locationSettings,
-  }) {
+  Stream<Position> getPositionStream({LocationSettings? locationSettings}) {
     throw UnimplementedError('getPositionStream() has not been implemented.');
   }
 
@@ -191,7 +184,8 @@ abstract class GeolocatorPlatform extends PlatformInterface {
     required String purposeKey,
   }) async {
     throw UnimplementedError(
-        'requestTemporaryFullAccuracy() has not been implemented');
+      'requestTemporaryFullAccuracy() has not been implemented',
+    );
   }
 
   /// Returns a [Future] containing a [LocationAccuracyStatus].
@@ -225,7 +219,8 @@ abstract class GeolocatorPlatform extends PlatformInterface {
   /// [false] is returned.
   Future<bool> openLocationSettings() async {
     throw UnimplementedError(
-        'openLocationSettings() has not been implemented.');
+      'openLocationSettings() has not been implemented.',
+    );
   }
 
   /// Calculates the distance between the supplied coordinates in meters.
@@ -244,7 +239,8 @@ abstract class GeolocatorPlatform extends PlatformInterface {
     var dLat = _toRadians(endLatitude - startLatitude);
     var dLon = _toRadians(endLongitude - startLongitude);
 
-    var a = pow(sin(dLat / 2), 2) +
+    var a =
+        pow(sin(dLat / 2), 2) +
         pow(sin(dLon / 2), 2) *
             cos(_toRadians(startLatitude)) *
             cos(_toRadians(endLatitude));
@@ -274,9 +270,11 @@ abstract class GeolocatorPlatform extends PlatformInterface {
     var endLongitudeRadians = radians(endLongitude);
     var endLatitudeRadians = radians(endLatitude);
 
-    var y = sin(endLongitudeRadians - startLongitudeRadians) *
+    var y =
+        sin(endLongitudeRadians - startLongitudeRadians) *
         cos(endLatitudeRadians);
-    var x = cos(startLatitudeRadians) * sin(endLatitudeRadians) -
+    var x =
+        cos(startLatitudeRadians) * sin(endLatitudeRadians) -
         sin(startLatitudeRadians) *
             cos(endLatitudeRadians) *
             cos(endLongitudeRadians - startLongitudeRadians);
