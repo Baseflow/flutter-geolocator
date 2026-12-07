@@ -1596,6 +1596,18 @@ void main() {
 
         expect(androidPosition.elapsedRealtimeNanos, isNull);
       });
+
+      test('hashCode follows elapsedRealtimeNanos', () {
+        AndroidPosition position(int? nanos) => AndroidPosition.fromMap({
+          'latitude': 52.561270,
+          'longitude': 5.639382,
+          'timestamp': 1000,
+          'elapsed_realtime_nanos': nanos,
+        });
+
+        expect(position(1).hashCode, position(1).hashCode);
+        expect(position(1).hashCode, isNot(position(2).hashCode));
+      });
     });
   });
 }
