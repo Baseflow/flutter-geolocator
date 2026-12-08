@@ -22,8 +22,10 @@ class MethodChannelMock {
     log.add(methodCall);
 
     if (methodCall.method != method) {
-      throw MissingPluginException('No implementation found for method '
-          '$method on channel ${methodChannel.name}');
+      throw MissingPluginException(
+        'No implementation found for method '
+        '$method on channel ${methodChannel.name}',
+      );
     }
 
     return Future.delayed(delay, () {

@@ -5,19 +5,17 @@ import 'package:mockito/mockito.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 Position get mockPosition => Position(
-    latitude: 52.561270,
-    longitude: 5.639382,
-    timestamp: DateTime.fromMillisecondsSinceEpoch(
-      500,
-      isUtc: true,
-    ),
-    altitude: 3000.0,
-    altitudeAccuracy: 0.0,
-    accuracy: 0.0,
-    heading: 0.0,
-    headingAccuracy: 0.0,
-    speed: 0.0,
-    speedAccuracy: 0.0);
+  latitude: 52.561270,
+  longitude: 5.639382,
+  timestamp: DateTime.fromMillisecondsSinceEpoch(500, isUtc: true),
+  altitude: 3000.0,
+  altitudeAccuracy: 0.0,
+  accuracy: 0.0,
+  heading: 0.0,
+  headingAccuracy: 0.0,
+  speed: 0.0,
+  speedAccuracy: 0.0,
+);
 
 void main() {
   group('Geolocator', () {
@@ -78,21 +76,27 @@ void main() {
     });
 
     test('getServiceStatusStream', () {
-      when(GeolocatorPlatform.instance.getServiceStatusStream())
-          .thenAnswer((_) => Stream.value(ServiceStatus.enabled));
+      when(
+        GeolocatorPlatform.instance.getServiceStatusStream(),
+      ).thenAnswer((_) => Stream.value(ServiceStatus.enabled));
 
       final locationService = Geolocator.getServiceStatusStream();
 
-      expect(locationService,
-          emitsInOrder([emits(ServiceStatus.enabled), emitsDone]));
+      expect(
+        locationService,
+        emitsInOrder([emits(ServiceStatus.enabled), emitsDone]),
+      );
     });
 
     test('getPositionStream', () {
-      when(GeolocatorPlatform.instance.getPositionStream(
+      when(
+        GeolocatorPlatform.instance.getPositionStream(
           locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.best,
-        timeLimit: null,
-      ))).thenAnswer((_) => Stream.value(mockPosition));
+            accuracy: LocationAccuracy.best,
+            timeLimit: null,
+          ),
+        ),
+      ).thenAnswer((_) => Stream.value(mockPosition));
 
       final position = Geolocator.getPositionStream();
 
@@ -125,8 +129,7 @@ class MockGeolocatorPlatform extends Mock
     with
         // ignore: prefer_mixin
         MockPlatformInterfaceMixin
-    implements
-        GeolocatorPlatform {
+    implements GeolocatorPlatform {
   @override
   Future<LocationPermission> checkPermission() =>
       Future.value(LocationPermission.whileInUse);
@@ -139,42 +142,29 @@ class MockGeolocatorPlatform extends Mock
   Future<bool> isLocationServiceEnabled() => Future.value(true);
 
   @override
-  Future<Position> getLastKnownPosition({
-    bool forceLocationManager = false,
-  }) =>
+  Future<Position> getLastKnownPosition({bool forceLocationManager = false}) =>
       Future.value(mockPosition);
 
   @override
-  Future<Position> getCurrentPosition({
-    LocationSettings? locationSettings,
-  }) =>
+  Future<Position> getCurrentPosition({LocationSettings? locationSettings}) =>
       Future.value(mockPosition);
 
   @override
   Stream<ServiceStatus> getServiceStatusStream() {
     return super.noSuchMethod(
-      Invocation.method(
-        #getServiceStatusStream,
-        null,
-      ),
+      Invocation.method(#getServiceStatusStream, null),
       returnValue: Stream.value(ServiceStatus.enabled),
     );
   }
 
   @override
-  Stream<Position> getPositionStream({
-    LocationSettings? locationSettings,
-  }) {
+  Stream<Position> getPositionStream({LocationSettings? locationSettings}) {
     return super.noSuchMethod(
-      Invocation.method(
-        #getPositionStream,
-        null,
-        <Symbol, Object?>{
-          #desiredAccuracy: locationSettings?.accuracy ?? LocationAccuracy.best,
-          #distanceFilter: locationSettings?.distanceFilter ?? 0,
-          #timeLimit: locationSettings?.timeLimit ?? 0,
-        },
-      ),
+      Invocation.method(#getPositionStream, null, <Symbol, Object?>{
+        #desiredAccuracy: locationSettings?.accuracy ?? LocationAccuracy.best,
+        #distanceFilter: locationSettings?.distanceFilter ?? 0,
+        #timeLimit: locationSettings?.timeLimit ?? 0,
+      }),
       returnValue: Stream.value(mockPosition),
     );
   }
@@ -189,8 +179,7 @@ class MockGeolocatorPlatform extends Mock
   @override
   Future<LocationAccuracyStatus> requestTemporaryFullAccuracy({
     required String purposeKey,
-  }) =>
-      Future.value(LocationAccuracyStatus.reduced);
+  }) => Future.value(LocationAccuracyStatus.reduced);
 
   @override
   Future<bool> openLocationSettings() => Future.value(true);
@@ -201,8 +190,7 @@ class MockGeolocatorPlatform extends Mock
     double startLongitude,
     double endLatitude,
     double endLongitude,
-  ) =>
-      42;
+  ) => 42;
 
   @override
   double bearingBetween(
@@ -210,6 +198,5 @@ class MockGeolocatorPlatform extends Mock
     double startLongitude,
     double endLatitude,
     double endLongitude,
-  ) =>
-      42;
+  ) => 42;
 }

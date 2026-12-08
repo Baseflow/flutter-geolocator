@@ -9,7 +9,8 @@ import 'package:geolocator_platform_interface/geolocator_platform_interface.dart
 /// Defines the main theme color.
 final MaterialColor themeMaterialColor =
     BaseflowPluginExample.createMaterialColor(
-        const Color.fromRGBO(48, 49, 60, 1));
+      const Color.fromRGBO(48, 49, 60, 1),
+    );
 
 void main() {
   runApp(const GeolocatorWidget());
@@ -23,7 +24,9 @@ class GeolocatorWidget extends StatefulWidget {
   /// Utility method to create a page with the Baseflow templating.
   static ExamplePage createPage() {
     return ExamplePage(
-        Icons.location_on, (context) => const GeolocatorWidget());
+      Icons.location_on,
+      (context) => const GeolocatorWidget(),
+    );
   }
 
   @override
@@ -75,114 +78,102 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
       },
       itemBuilder: (context) => [
         if (Platform.isIOS)
-          const PopupMenuItem(
-            value: 1,
-            child: Text("Get Location Accuracy"),
-          ),
+          const PopupMenuItem(value: 1, child: Text("Get Location Accuracy")),
         if (Platform.isIOS)
           const PopupMenuItem(
             value: 2,
             child: Text("Request Temporary Full Accuracy"),
           ),
-        const PopupMenuItem(
-          value: 3,
-          child: Text("Open App Settings"),
-        ),
+        const PopupMenuItem(value: 3, child: Text("Open App Settings")),
         if (Platform.isAndroid)
-          const PopupMenuItem(
-            value: 4,
-            child: Text("Open Location Settings"),
-          ),
-        const PopupMenuItem(
-          value: 5,
-          child: Text("Clear"),
-        ),
+          const PopupMenuItem(value: 4, child: Text("Open Location Settings")),
+        const PopupMenuItem(value: 5, child: Text("Clear")),
       ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    const sizedBox = SizedBox(
-      height: 10,
-    );
+    const sizedBox = SizedBox(height: 10);
 
     return BaseflowPluginExample(
-        pluginName: 'Geolocator',
-        githubURL: 'https://github.com/Baseflow/flutter-geolocator',
-        pubDevURL: 'https://pub.dev/packages/geolocator',
-        appBarActions: [
-          _createActions()
-        ],
-        pages: [
-          ExamplePage(
-            Icons.location_on,
-            (context) => Scaffold(
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              body: ListView.builder(
-                itemCount: _positionItems.length,
-                itemBuilder: (context, index) {
-                  final positionItem = _positionItems[index];
+      pluginName: 'Geolocator',
+      githubURL: 'https://github.com/Baseflow/flutter-geolocator',
+      pubDevURL: 'https://pub.dev/packages/geolocator',
+      appBarActions: [_createActions()],
+      pages: [
+        ExamplePage(
+          Icons.location_on,
+          (context) => Scaffold(
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            body: ListView.builder(
+              itemCount: _positionItems.length,
+              itemBuilder: (context, index) {
+                final positionItem = _positionItems[index];
 
-                  if (positionItem.type == _PositionItemType.log) {
-                    return ListTile(
-                      title: Text(positionItem.displayValue,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          )),
-                    );
-                  } else {
-                    return Card(
-                      child: ListTile(
-                        tileColor: themeMaterialColor,
-                        title: Text(
-                          positionItem.displayValue,
-                          style: const TextStyle(color: Colors.white),
-                        ),
+                if (positionItem.type == _PositionItemType.log) {
+                  return ListTile(
+                    title: Text(
+                      positionItem.displayValue,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
                       ),
-                    );
-                  }
-                },
-              ),
-              floatingActionButton: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  FloatingActionButton(
-                    onPressed: _toggleListening,
-                    tooltip: (_positionStreamSubscription == null)
-                        ? 'Start position updates'
-                        : _positionStreamSubscription!.isPaused
-                            ? 'Resume'
-                            : 'Pause',
-                    backgroundColor: _determineButtonColor(),
-                    child: (_positionStreamSubscription == null ||
-                            _positionStreamSubscription!.isPaused)
-                        ? const Icon(Icons.play_arrow)
-                        : const Icon(Icons.pause),
-                  ),
-                  sizedBox,
-                  FloatingActionButton(
-                    onPressed: _getCurrentPosition,
-                    child: const Icon(Icons.my_location),
-                  ),
-                  sizedBox,
-                  FloatingActionButton(
-                    onPressed: _getLastKnownPosition,
-                    child: const Icon(Icons.bookmark),
-                  ),
-                  sizedBox,
-                  FloatingActionButton(
-                    onPressed: _isLocationServiceEnabled,
-                    child: const Icon(Icons.question_mark),
-                  ),
-                ],
-              ),
+                    ),
+                  );
+                } else {
+                  return Card(
+                    child: ListTile(
+                      tileColor: themeMaterialColor,
+                      title: Text(
+                        positionItem.displayValue,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  );
+                }
+              },
             ),
-          )
-        ]);
+            floatingActionButton: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                FloatingActionButton(
+                  onPressed: _toggleListening,
+                  tooltip: (_positionStreamSubscription == null)
+                      ? 'Start position updates'
+                      : _positionStreamSubscription!.isPaused
+                      ? 'Resume'
+                      : 'Pause',
+                  backgroundColor: _determineButtonColor(),
+                  child:
+                      (_positionStreamSubscription == null ||
+                          _positionStreamSubscription!.isPaused)
+                      ? const Icon(Icons.play_arrow)
+                      : const Icon(Icons.pause),
+                ),
+                sizedBox,
+                FloatingActionButton(
+                  onPressed: _getCurrentPosition,
+                  child: const Icon(Icons.my_location),
+                ),
+                sizedBox,
+                FloatingActionButton(
+                  onPressed: _getLastKnownPosition,
+                  child: const Icon(Icons.bookmark),
+                ),
+                sizedBox,
+                FloatingActionButton(
+                  onPressed: _isLocationServiceEnabled,
+                  child: const Icon(Icons.question_mark),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Future<void> _getCurrentPosition() async {
@@ -193,10 +184,7 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
     }
 
     final position = await geolocatorApple.getCurrentPosition();
-    _updatePositionList(
-      _PositionItemType.position,
-      position.toString(),
-    );
+    _updatePositionList(_PositionItemType.position, position.toString());
   }
 
   Future<bool> _handlePermission() async {
@@ -226,10 +214,7 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
         // Android's shouldShowRequestPermissionRationale
         // returned true. According to Android guidelines
         // your App should show an explanatory UI now.
-        _updatePositionList(
-          _PositionItemType.log,
-          _kPermissionDeniedMessage,
-        );
+        _updatePositionList(_PositionItemType.log, _kPermissionDeniedMessage);
 
         return false;
       }
@@ -247,10 +232,7 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
 
     // When we reach here, permissions are granted and we can
     // continue accessing the position of the device.
-    _updatePositionList(
-      _PositionItemType.log,
-      _kPermissionGrantedMessage,
-    );
+    _updatePositionList(_PositionItemType.log, _kPermissionGrantedMessage);
     return true;
   }
 
@@ -259,8 +241,9 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
     setState(() {});
   }
 
-  bool _isListening() => !(_positionStreamSubscription == null ||
-      _positionStreamSubscription!.isPaused);
+  bool _isListening() =>
+      !(_positionStreamSubscription == null ||
+          _positionStreamSubscription!.isPaused);
 
   Color _determineButtonColor() {
     return _isListening() ? Colors.green : Colors.red;
@@ -269,22 +252,23 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
   void _toggleServiceStatusStream() {
     if (_serviceStatusStreamSubscription == null) {
       final serviceStatusStream = geolocatorApple.getServiceStatusStream();
-      _serviceStatusStreamSubscription =
-          serviceStatusStream.handleError((error) {
-        _serviceStatusStreamSubscription?.cancel();
-        _serviceStatusStreamSubscription = null;
-      }).listen((serviceStatus) {
-        String serviceStatusValue;
-        if (serviceStatus == ServiceStatus.enabled) {
-          serviceStatusValue = 'enabled';
-        } else {
-          serviceStatusValue = 'disabled';
-        }
-        _updatePositionList(
-          _PositionItemType.log,
-          'Location service has been $serviceStatusValue',
-        );
-      });
+      _serviceStatusStreamSubscription = serviceStatusStream
+          .handleError((error) {
+            _serviceStatusStreamSubscription?.cancel();
+            _serviceStatusStreamSubscription = null;
+          })
+          .listen((serviceStatus) {
+            String serviceStatusValue;
+            if (serviceStatus == ServiceStatus.enabled) {
+              serviceStatusValue = 'enabled';
+            } else {
+              serviceStatusValue = 'disabled';
+            }
+            _updatePositionList(
+              _PositionItemType.log,
+              'Location service has been $serviceStatusValue',
+            );
+          });
     }
   }
 
@@ -299,24 +283,29 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
 
     if (_positionStreamSubscription == null) {
       final Stream<Position> positionStream = geolocatorApple.getPositionStream(
-          locationSettings: AppleSettings(
-        accuracy: LocationAccuracy.best,
-        distanceFilter: 10,
-        activityType: ActivityType.other,
-        // Only set showBackgroundLocationIndicator and
-        // allowBackgroundLocationUpdates to true if our app will be started up
-        // in the background.
-        showBackgroundLocationIndicator: false,
-        allowBackgroundLocationUpdates: false,
-      ));
-      _positionStreamSubscription = positionStream.handleError((e) {
-        _positionStreamSubscription?.cancel();
-        _positionStreamSubscription = null;
-        error = e;
-      }).listen((position) => _updatePositionList(
-            _PositionItemType.position,
-            position.toString(),
-          ));
+        locationSettings: AppleSettings(
+          accuracy: LocationAccuracy.best,
+          distanceFilter: 10,
+          activityType: ActivityType.other,
+          // Only set showBackgroundLocationIndicator and
+          // allowBackgroundLocationUpdates to true if our app will be started up
+          // in the background.
+          showBackgroundLocationIndicator: false,
+          allowBackgroundLocationUpdates: false,
+        ),
+      );
+      _positionStreamSubscription = positionStream
+          .handleError((e) {
+            _positionStreamSubscription?.cancel();
+            _positionStreamSubscription = null;
+            error = e;
+          })
+          .listen(
+            (position) => _updatePositionList(
+              _PositionItemType.position,
+              position.toString(),
+            ),
+          );
       _positionStreamSubscription?.pause();
     }
 
@@ -359,10 +348,7 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
   void _getLastKnownPosition() async {
     final position = await geolocatorApple.getLastKnownPosition();
     if (position != null) {
-      _updatePositionList(
-        _PositionItemType.position,
-        position.toString(),
-      );
+      _updatePositionList(_PositionItemType.position, position.toString());
     } else {
       _updatePositionList(
         _PositionItemType.log,
@@ -372,8 +358,8 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
   }
 
   Future<void> _isLocationServiceEnabled() async {
-    final bool isLocationServiceEnabled =
-        await geolocatorApple.isLocationServiceEnabled();
+    final bool isLocationServiceEnabled = await geolocatorApple
+        .isLocationServiceEnabled();
     final String displayValue = isLocationServiceEnabled
         ? 'Location services are enabled.'
         : 'Location services are disabled.';
@@ -418,10 +404,7 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
       displayValue = 'Error opening Application Settings.';
     }
 
-    _updatePositionList(
-      _PositionItemType.log,
-      displayValue,
-    );
+    _updatePositionList(_PositionItemType.log, displayValue);
   }
 
   void _openLocationSettings() async {
@@ -434,17 +417,11 @@ class _GeolocatorWidgetState extends State<GeolocatorWidget> {
       displayValue = 'Error opening Location Settings';
     }
 
-    _updatePositionList(
-      _PositionItemType.log,
-      displayValue,
-    );
+    _updatePositionList(_PositionItemType.log, displayValue);
   }
 }
 
-enum _PositionItemType {
-  log,
-  position,
-}
+enum _PositionItemType { log, position }
 
 class _PositionItem {
   _PositionItem(this.type, this.displayValue);

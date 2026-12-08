@@ -23,8 +23,9 @@ class HtmlPermissionsManager implements PermissionsManager {
     }
 
     // navigator.permissions.query({ name: "geolocation" })
-    final web.PermissionStatus? status =
-        await _permissions?.query(_permissionQuery.jsify() as JSObject).toDart;
+    final web.PermissionStatus? status = await _permissions
+        ?.query(_permissionQuery.jsify() as JSObject)
+        .toDart;
 
     return status != null
         ? toLocationPermission(status.state)
