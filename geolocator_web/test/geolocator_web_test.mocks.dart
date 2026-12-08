@@ -25,13 +25,8 @@ import 'package:mockito/mockito.dart' as _i1;
 // ignore_for_file: subtype_of_sealed_class
 
 class _FakePosition_0 extends _i1.SmartFake implements _i2.Position {
-  _FakePosition_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakePosition_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [GeolocationManager].
@@ -46,41 +41,33 @@ class MockGeolocationManager extends _i1.Mock
     Duration? maximumAge,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getCurrentPosition,
-          [],
-          {
-            #enableHighAccuracy: enableHighAccuracy,
-            #timeout: timeout,
-            #maximumAge: maximumAge,
-          },
-        ),
-        returnValue: _i4.Future<_i2.Position>.value(_FakePosition_0(
-          this,
-          Invocation.method(
-            #getCurrentPosition,
-            [],
-            {
+            Invocation.method(#getCurrentPosition, [], {
               #enableHighAccuracy: enableHighAccuracy,
               #timeout: timeout,
               #maximumAge: maximumAge,
-            },
-          ),
-        )),
-        returnValueForMissingStub:
-            _i4.Future<_i2.Position>.value(_FakePosition_0(
-          this,
-          Invocation.method(
-            #getCurrentPosition,
-            [],
-            {
-              #enableHighAccuracy: enableHighAccuracy,
-              #timeout: timeout,
-              #maximumAge: maximumAge,
-            },
-          ),
-        )),
-      ) as _i4.Future<_i2.Position>);
+            }),
+            returnValue: _i4.Future<_i2.Position>.value(
+              _FakePosition_0(
+                this,
+                Invocation.method(#getCurrentPosition, [], {
+                  #enableHighAccuracy: enableHighAccuracy,
+                  #timeout: timeout,
+                  #maximumAge: maximumAge,
+                }),
+              ),
+            ),
+            returnValueForMissingStub: _i4.Future<_i2.Position>.value(
+              _FakePosition_0(
+                this,
+                Invocation.method(#getCurrentPosition, [], {
+                  #enableHighAccuracy: enableHighAccuracy,
+                  #timeout: timeout,
+                  #maximumAge: maximumAge,
+                }),
+              ),
+            ),
+          )
+          as _i4.Future<_i2.Position>);
 
   @override
   _i4.Stream<_i2.Position> watchPosition({
@@ -89,18 +76,15 @@ class MockGeolocationManager extends _i1.Mock
     Duration? maximumAge,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #watchPosition,
-          [],
-          {
-            #enableHighAccuracy: enableHighAccuracy,
-            #timeout: timeout,
-            #maximumAge: maximumAge,
-          },
-        ),
-        returnValue: _i4.Stream<_i2.Position>.empty(),
-        returnValueForMissingStub: _i4.Stream<_i2.Position>.empty(),
-      ) as _i4.Stream<_i2.Position>);
+            Invocation.method(#watchPosition, [], {
+              #enableHighAccuracy: enableHighAccuracy,
+              #timeout: timeout,
+              #maximumAge: maximumAge,
+            }),
+            returnValue: _i4.Stream<_i2.Position>.empty(),
+            returnValueForMissingStub: _i4.Stream<_i2.Position>.empty(),
+          )
+          as _i4.Stream<_i2.Position>);
 }
 
 /// A class which mocks [PermissionsManager].
@@ -109,22 +93,24 @@ class MockGeolocationManager extends _i1.Mock
 class MockPermissionsManager extends _i1.Mock
     implements _i5.PermissionsManager {
   @override
-  bool get permissionsSupported => (super.noSuchMethod(
-        Invocation.getter(#permissionsSupported),
-        returnValue: false,
-        returnValueForMissingStub: false,
-      ) as bool);
+  bool get permissionsSupported =>
+      (super.noSuchMethod(
+            Invocation.getter(#permissionsSupported),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
 
   @override
   _i4.Future<_i2.LocationPermission> query(Map<dynamic, dynamic>? permission) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #query,
-          [permission],
-        ),
-        returnValue: _i4.Future<_i2.LocationPermission>.value(
-            _i2.LocationPermission.denied),
-        returnValueForMissingStub: _i4.Future<_i2.LocationPermission>.value(
-            _i2.LocationPermission.denied),
-      ) as _i4.Future<_i2.LocationPermission>);
+            Invocation.method(#query, [permission]),
+            returnValue: _i4.Future<_i2.LocationPermission>.value(
+              _i2.LocationPermission.denied,
+            ),
+            returnValueForMissingStub: _i4.Future<_i2.LocationPermission>.value(
+              _i2.LocationPermission.denied,
+            ),
+          )
+          as _i4.Future<_i2.LocationPermission>);
 }

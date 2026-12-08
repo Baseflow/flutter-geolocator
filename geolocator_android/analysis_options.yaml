@@ -1,10 +1,20 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Allow deprecated members, as flutter/packages does. Otherwise every
+    # deprecation in Flutter or the Dart SDK fails `flutter analyze` until each
+    # use is annotated. Flutter 3.50 deprecates package:flutter/material.dart in
+    # favour of package:material_ui, which needs Flutter 3.47 or newer.
+    # See https://github.com/flutter/flutter/issues/143312.
+    deprecated_member_use: ignore
+    deprecated_member_use_from_same_package: ignore
   exclude:
     # Ignore generated files
     - '**/*.g.dart'
     - 'lib/src/generated/*.dart'
+    - build/**
+    - android/**
 linter:
   rules:
     - public_member_api_docs
