@@ -1,3 +1,11 @@
+## 4.2.0
+
+- Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
+## 4.1.4
+
+- Updates `flutter_lints` dependency to 6.0.0.
+
 ## 4.1.3
 
 - Bump `flutter_lints` to version 5.0.0

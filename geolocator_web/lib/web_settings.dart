@@ -18,9 +18,6 @@ class WebSettings extends LocationSettings {
 
   @override
   Map<String, dynamic> toJson() {
-    return super.toJson()
-      ..addAll({
-        'maximumAge': maximumAge,
-      });
+    return super.toJson()..addAll({'maximumAge': maximumAge});
   }
 }
