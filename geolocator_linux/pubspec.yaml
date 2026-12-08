@@ -3,7 +3,7 @@ description: Geolocation Linux plugin for Flutter. This plugin provides the
   Linux implementation for the geolocator.
 repository: https://github.com/baseflow/flutter-geolocator/tree/main/geolocator_linux
 issue_tracker: https://github.com/baseflow/flutter-geolocator/issues?q=is%3Aissue+is%3Aopen
-version: 0.3.0
+version: 0.3.1
 
 environment:
   sdk: ^3.12.0
@@ -17,7 +17,7 @@ flutter:
         dartPluginClass: GeolocatorLinux
 
 dependencies:
-  dbus: ^0.7.3
+  dbus: ^0.8.0
   flutter:
     sdk: flutter
   geoclue: ^0.1.1
