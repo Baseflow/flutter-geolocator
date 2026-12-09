@@ -1567,6 +1567,47 @@ void main() {
           expect(androidPosition.hasSpeed, isFalse);
         },
       );
+
+      test('fromMap preserves elapsedRealtimeNanos', () {
+        final positionMap = {
+          'latitude': 52.561270,
+          'longitude': 5.639382,
+          'timestamp': 1000,
+          'elapsed_realtime_nanos': 123456789012345,
+        };
+
+        final androidPosition = AndroidPosition.fromMap(positionMap);
+
+        expect(androidPosition.elapsedRealtimeNanos, 123456789012345);
+        expect(
+          AndroidPosition.fromMap(androidPosition.toJson()),
+          androidPosition,
+        );
+      });
+
+      test('fromMap without elapsedRealtimeNanos returns null', () {
+        final positionMap = {
+          'latitude': 52.561270,
+          'longitude': 5.639382,
+          'timestamp': 1000,
+        };
+
+        final androidPosition = AndroidPosition.fromMap(positionMap);
+
+        expect(androidPosition.elapsedRealtimeNanos, isNull);
+      });
+
+      test('hashCode follows elapsedRealtimeNanos', () {
+        AndroidPosition position(int? nanos) => AndroidPosition.fromMap({
+          'latitude': 52.561270,
+          'longitude': 5.639382,
+          'timestamp': 1000,
+          'elapsed_realtime_nanos': nanos,
+        });
+
+        expect(position(1).hashCode, position(1).hashCode);
+        expect(position(1).hashCode, isNot(position(2).hashCode));
+      });
     });
   });
 }
