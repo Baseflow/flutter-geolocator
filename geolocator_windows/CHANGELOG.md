@@ -1,5 +1,6 @@
-## NEXT
+## 0.3.0
 
+- Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
 - Bump `flutter_lints` of package to version 5.0.0.
 
 ## 0.2.5

@@ -38,8 +38,10 @@ class MockGeoClueClient extends _i1.Mock implements _i3.GeoClueClient {
           as bool);
   @override
   _i4.Stream<_i5.GeoClueLocation> get locationUpdated =>
-      (super.noSuchMethod(Invocation.getter(#locationUpdated),
-              returnValue: Stream<_i5.GeoClueLocation>.empty())
+      (super.noSuchMethod(
+            Invocation.getter(#locationUpdated),
+            returnValue: Stream<_i5.GeoClueLocation>.empty(),
+          )
           as _i4.Stream<_i5.GeoClueLocation>);
   @override
   String get desktopId =>
@@ -50,46 +52,71 @@ class MockGeoClueClient extends _i1.Mock implements _i3.GeoClueClient {
       (super.noSuchMethod(Invocation.getter(#distanceThreshold), returnValue: 0)
           as int);
   @override
-  _i2.GeoClueAccuracyLevel get requestedAccuracyLevel => (super.noSuchMethod(
-      Invocation.getter(#requestedAccuracyLevel),
-      returnValue: _FakeGeoClueAccuracyLevel_0()) as _i2.GeoClueAccuracyLevel);
+  _i2.GeoClueAccuracyLevel get requestedAccuracyLevel =>
+      (super.noSuchMethod(
+            Invocation.getter(#requestedAccuracyLevel),
+            returnValue: _FakeGeoClueAccuracyLevel_0(),
+          )
+          as _i2.GeoClueAccuracyLevel);
   @override
   int get timeThreshold =>
       (super.noSuchMethod(Invocation.getter(#timeThreshold), returnValue: 0)
           as int);
   @override
-  _i4.Stream<List<String>> get propertiesChanged => (super.noSuchMethod(
-      Invocation.getter(#propertiesChanged),
-      returnValue: Stream<List<String>>.empty()) as _i4.Stream<List<String>>);
+  _i4.Stream<List<String>> get propertiesChanged =>
+      (super.noSuchMethod(
+            Invocation.getter(#propertiesChanged),
+            returnValue: Stream<List<String>>.empty(),
+          )
+          as _i4.Stream<List<String>>);
   @override
-  _i4.Future<void> start() => (super.noSuchMethod(Invocation.method(#start, []),
-      returnValue: Future<void>.value(),
-      returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+  _i4.Future<void> start() =>
+      (super.noSuchMethod(
+            Invocation.method(#start, []),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
-  _i4.Future<void> stop() => (super.noSuchMethod(Invocation.method(#stop, []),
-      returnValue: Future<void>.value(),
-      returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+  _i4.Future<void> stop() =>
+      (super.noSuchMethod(
+            Invocation.method(#stop, []),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
   _i4.Future<void> setDesktopId(String? id) =>
-      (super.noSuchMethod(Invocation.method(#setDesktopId, [id]),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+      (super.noSuchMethod(
+            Invocation.method(#setDesktopId, [id]),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
   _i4.Future<void> setDistanceThreshold(int? threshold) =>
-      (super.noSuchMethod(Invocation.method(#setDistanceThreshold, [threshold]),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+      (super.noSuchMethod(
+            Invocation.method(#setDistanceThreshold, [threshold]),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
   _i4.Future<void> setRequestedAccuracyLevel(_i2.GeoClueAccuracyLevel? level) =>
       (super.noSuchMethod(
-          Invocation.method(#setRequestedAccuracyLevel, [level]),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+            Invocation.method(#setRequestedAccuracyLevel, [level]),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
   _i4.Future<void> setTimeThreshold(int? threshold) =>
-      (super.noSuchMethod(Invocation.method(#setTimeThreshold, [threshold]),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+      (super.noSuchMethod(
+            Invocation.method(#setTimeThreshold, [threshold]),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
 }
 
 /// A class which mocks [GeoClueManager].
@@ -105,35 +132,59 @@ class MockGeoClueManager extends _i1.Mock implements _i3.GeoClueManager {
       (super.noSuchMethod(Invocation.getter(#inUse), returnValue: false)
           as bool);
   @override
-  _i2.GeoClueAccuracyLevel get availableAccuracyLevel => (super.noSuchMethod(
-      Invocation.getter(#availableAccuracyLevel),
-      returnValue: _FakeGeoClueAccuracyLevel_0()) as _i2.GeoClueAccuracyLevel);
+  _i2.GeoClueAccuracyLevel get availableAccuracyLevel =>
+      (super.noSuchMethod(
+            Invocation.getter(#availableAccuracyLevel),
+            returnValue: _FakeGeoClueAccuracyLevel_0(),
+          )
+          as _i2.GeoClueAccuracyLevel);
   @override
-  _i4.Stream<List<String>> get propertiesChanged => (super.noSuchMethod(
-      Invocation.getter(#propertiesChanged),
-      returnValue: Stream<List<String>>.empty()) as _i4.Stream<List<String>>);
+  _i4.Stream<List<String>> get propertiesChanged =>
+      (super.noSuchMethod(
+            Invocation.getter(#propertiesChanged),
+            returnValue: Stream<List<String>>.empty(),
+          )
+          as _i4.Stream<List<String>>);
   @override
   _i4.Future<void> connect() =>
-      (super.noSuchMethod(Invocation.method(#connect, []),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+      (super.noSuchMethod(
+            Invocation.method(#connect, []),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
-  _i4.Future<void> close() => (super.noSuchMethod(Invocation.method(#close, []),
-      returnValue: Future<void>.value(),
-      returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+  _i4.Future<void> close() =>
+      (super.noSuchMethod(
+            Invocation.method(#close, []),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
   @override
-  _i4.Future<_i3.GeoClueClient> getClient() => (super.noSuchMethod(
-          Invocation.method(#getClient, []),
-          returnValue: Future<_i3.GeoClueClient>.value(_FakeGeoClueClient_1()))
-      as _i4.Future<_i3.GeoClueClient>);
+  _i4.Future<_i3.GeoClueClient> getClient() =>
+      (super.noSuchMethod(
+            Invocation.method(#getClient, []),
+            returnValue: Future<_i3.GeoClueClient>.value(
+              _FakeGeoClueClient_1(),
+            ),
+          )
+          as _i4.Future<_i3.GeoClueClient>);
   @override
-  _i4.Future<_i3.GeoClueClient> createClient() => (super.noSuchMethod(
-          Invocation.method(#createClient, []),
-          returnValue: Future<_i3.GeoClueClient>.value(_FakeGeoClueClient_1()))
-      as _i4.Future<_i3.GeoClueClient>);
+  _i4.Future<_i3.GeoClueClient> createClient() =>
+      (super.noSuchMethod(
+            Invocation.method(#createClient, []),
+            returnValue: Future<_i3.GeoClueClient>.value(
+              _FakeGeoClueClient_1(),
+            ),
+          )
+          as _i4.Future<_i3.GeoClueClient>);
   @override
   _i4.Future<void> deleteClient(_i3.GeoClueClient? client) =>
-      (super.noSuchMethod(Invocation.method(#deleteClient, [client]),
-          returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+      (super.noSuchMethod(
+            Invocation.method(#deleteClient, [client]),
+            returnValue: Future<void>.value(),
+            returnValueForMissingStub: Future<void>.value(),
+          )
+          as _i4.Future<void>);
 }
