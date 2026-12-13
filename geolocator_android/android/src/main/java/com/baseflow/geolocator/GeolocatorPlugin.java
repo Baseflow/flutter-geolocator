@@ -163,6 +163,9 @@ public class GeolocatorPlugin implements FlutterPlugin, ActivityAware {
     foregroundLocationService = service;
     foregroundLocationService.setGeolocationManager(geolocationManager);
     foregroundLocationService.flutterEngineConnected();
+    if (pluginBinding != null) {
+      foregroundLocationService.setActivity(pluginBinding.getActivity());
+    }
 
     if (streamHandler != null) {
       streamHandler.setForegroundLocationService(service);

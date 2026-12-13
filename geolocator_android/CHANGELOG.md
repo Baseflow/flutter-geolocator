@@ -1,3 +1,9 @@
+## 5.3.1
+
+- Fixes a position stream with a `foregroundNotificationConfig` reporting the location services
+  as disabled instead of asking the user to resolve the location settings (#1608). The foreground
+  service never received the Activity when it connected after the plugin attached to it.
+
 ## 5.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
