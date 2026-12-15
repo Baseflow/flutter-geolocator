@@ -1,3 +1,7 @@
+## 5.3.1
+
+- Fixes the Android Gradle Plugin 9 build warnings: assigns `group`, `version` and `namespace` with `=`, removes the `package` attribute from `AndroidManifest.xml` and compiles with Java 17 instead of Java 8.
+
 ## 5.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
