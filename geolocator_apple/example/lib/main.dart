@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:baseflow_plugin_template/baseflow_plugin_template.dart';
-import 'package:flutter/material.dart';
 import 'package:geolocator_apple/geolocator_apple.dart';
 import 'package:geolocator_platform_interface/geolocator_platform_interface.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Defines the main theme color.
 final MaterialColor themeMaterialColor =
