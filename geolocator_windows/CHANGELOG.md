@@ -1,3 +1,8 @@
+## 0.3.1
+
+- Bumps `flutter_lints` to version 6.0.0.
+- Updates the example app to `baseflow_plugin_template` 3.0.0 and `cupertino_icons` 2.0.0.
+
 ## 0.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
