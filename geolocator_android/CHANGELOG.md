@@ -1,3 +1,8 @@
+## 5.3.1
+
+- Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
+- Updates the example app to `baseflow_plugin_template` 3.0.0 and `cupertino_icons` 2.0.0.
+
 ## 5.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
