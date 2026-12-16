@@ -1,3 +1,7 @@
+## 0.3.1
+
+- Raises the dependency on `dbus` from 0.7.3 to 0.8.0.
+
 ## 0.3.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
