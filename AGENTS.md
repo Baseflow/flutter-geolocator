@@ -25,9 +25,9 @@ Conduct](CODE_OF_CONDUCT.md) (report unacceptable behavior to
 
 - Basic Dart and Flutter knowledge, and some familiarity with the platform you
   are changing
-- A working Flutter SDK installation, stable channel. **No workflow pins a
-  version.** Every workflow installs Flutter with `subosito/flutter-action` at
-  `channel: 'stable'`, so CI runs whatever stable resolves to on the day. The
+- A working Flutter SDK installation, stable channel. **CI pins no
+  version.** It installs Flutter with `subosito/flutter-action` at
+  `channel: "stable"`, so it runs whatever stable resolves to on the day. The
   committed floor is the pubspec constraint: `sdk: ^3.12.0` and
   `flutter: ">=3.44.0"` in every package.
 - For `geolocator_apple` and the app-facing iOS build, access to a Mac
@@ -108,26 +108,36 @@ for example `PERMISSION_DENIED`.
   - Apple: `geolocator_apple/darwin/geolocator_apple/Sources/geolocator_apple/GeolocatorPlugin.m`
   - Windows: `geolocator_windows/windows/geolocator_plugin.cpp`
 - Example apps: `<package>/example/`, in every package except the platform interface
-- CI: `.github/workflows/<package>.yaml`, one per package
+- CI: `.github/workflows/geolocator_ci.yaml`, the single entry point, which calls
+  the reusable `.github/workflows/geolocator_package.yaml` for each changed package
 
 ### CI map
 
-Every workflow runs on pushes and pull requests to `main`, filtered to its own
-package directory and its own workflow file. A change to root files such as this
-one starts no workflow.
+`geolocator_ci.yaml` runs on every push and pull request to `main`. Its `changes`
+job detects which package directories changed, and only those packages get a job,
+each through the reusable `geolocator_package.yaml`.
 
-| Workflow | Runner | Format, analyze | Example build | Unit tests |
+- A change to either of these two workflow files runs every package. So does
+  starting the workflow by hand.
+- A change outside the package directories, such as to this file, runs no
+  package job.
+- `ci-result` is the only required status check. It reports on every run, also
+  when package jobs are skipped, and fails when any job failed or was cancelled.
+
+| Package | Runner | Format, analyze | Example build | Unit tests |
 |---|---|---|---|---|
-| `geolocator.yaml` | macOS | yes | apk, iOS | `flutter test --coverage` |
-| `geolocator_platform_interface.yaml` | Ubuntu | yes | none | `flutter test --coverage` |
-| `geolocator_android.yaml` | Ubuntu | yes | apk | **not run** |
-| `geolocator_apple.yaml` | macOS | yes | iOS | **not run** |
-| `geolocator_web.yaml` | Ubuntu | yes | web | `flutter test --platform chrome` |
-| `geolocator_linux.yaml` | Ubuntu | yes | Linux | `flutter test --coverage` |
-| `geolocator_windows.yaml` | Windows | yes | Windows | none exist |
+| `geolocator` | macOS | yes | apk, iOS | `flutter test --coverage` |
+| `geolocator_platform_interface` | Ubuntu | yes | none | `flutter test --coverage` |
+| `geolocator_android` | Ubuntu | yes | apk | `flutter test --coverage` |
+| `geolocator_apple` | macOS | yes | iOS | `flutter test --coverage` |
+| `geolocator_web` | Ubuntu | yes | web | `flutter test --platform chrome` |
+| `geolocator_linux` | Ubuntu | yes | Linux | `flutter test --coverage` |
+| `geolocator_windows` | Windows | yes | Windows | none exist |
 
-Android and Apple have tests that CI does not run, so run them yourself (see
-[Testing expectations](#testing-expectations)). No workflow publishes.
+CI runs the Dart tests only. It does not run the native tests of
+`geolocator_android` (JUnit) and `geolocator_apple` (XCTest), so run those
+yourself (see [Testing expectations](#testing-expectations)). No workflow
+publishes.
 
 ## Where to make changes
 
@@ -223,8 +233,8 @@ its example build where your platform allows it.
 | Package | Tests |
 |---|---|
 | `geolocator`, `geolocator_platform_interface` | Dart unit tests under `test/` |
-| `geolocator_android` | Dart tests under `test/`, and JUnit tests under `android/src/test/`. CI runs neither. |
-| `geolocator_apple` | Dart tests under `test/`, and XCTest under `example/ios/RunnerTests/`. CI runs neither. |
+| `geolocator_android` | Dart tests under `test/`, and JUnit tests under `android/src/test/`. CI runs only the Dart tests. |
+| `geolocator_apple` | Dart tests under `test/`, and XCTest under `example/ios/RunnerTests/`. CI runs only the Dart tests. |
 | `geolocator_web` | Dart tests, run in Chrome |
 | `geolocator_linux` | Dart tests with generated mocks (`*.mocks.dart`) |
 | `geolocator_windows` | No tests. Verify through the example build. |
@@ -248,8 +258,8 @@ editing it by hand.
 ## Pull request workflow
 
 **`main` is the branch of record.** Branch from the latest `main`, open every
-pull request against `main`, and rebase onto `main` before submitting. Every
-workflow builds `main` only, so a pull request against anything else gets no CI.
+pull request against `main`, and rebase onto `main` before submitting. CI
+runs for `main` only, so a pull request against anything else gets no CI.
 `master` is a leftover from an earlier branch layout, years behind `main`: it is
 not maintained and must not be branched from or targeted. Pull requests are
 squash merged, so each one becomes a single commit on `main`.
@@ -311,8 +321,8 @@ And for this repo specifically:
 
 - [ ] This PR changes exactly one package
 - [ ] No channel name changed
-- [ ] For `geolocator_android` or `geolocator_apple`, the native tests that CI
-      skips were run locally
+- [ ] For `geolocator_android` or `geolocator_apple`, the native tests (JUnit
+      or XCTest), which CI does not run, were run locally
 
 ## Releases
 
