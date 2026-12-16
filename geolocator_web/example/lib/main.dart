@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:baseflow_plugin_template/baseflow_plugin_template.dart';
-import 'package:flutter/material.dart';
 import 'package:geolocator_web/geolocator_web.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Defines the main theme color.
 final MaterialColor themeMaterialColor =
