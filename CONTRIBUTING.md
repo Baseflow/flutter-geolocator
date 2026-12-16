@@ -12,13 +12,13 @@ What you will need
 Setting up your development environment
 ---------------------------------------
 
- * Fork `https://github.com/baseflow/flutter-geolocator` into your own GitHub account. If you already have a fork and moving to a new computer, make sure you update you fork.
+ * Fork `https://github.com/Baseflow/flutter-geolocator` into your own GitHub account. If you already have a fork and moving to a new computer, make sure you update you fork.
  * If you haven't configured your machine with an SSH key that's known to github, then
    follow [GitHub's directions](https://help.github.com/articles/generating-ssh-keys/)
    to generate an SSH key.
  * Clone your forked repo on your local development machine: `git clone git@github.com:<your_name_here>/flutter-geolocator.git`
  * Change into the `flutter-geolocator` directory: `cd flutter-geolocator`
- * Add an upstream to the original repo, so that fetch from the master repository and not your clone: `git remote add upstream git@github.com:baseflow/flutter-geolocator.git`
+ * Add an upstream to the original repo, so that fetch from the main repository and not your clone: `git remote add upstream git@github.com:Baseflow/flutter-geolocator.git`
 
 Running the example project
 ---------------------------
@@ -35,6 +35,7 @@ We really appreciate contributions via GitHub pull requests. To contribute take 
    * `git fetch upstream`
    * `git checkout upstream/main -b <name_of_your_branch>`
  * Apply your changes
+ * Bump the package's `version:` in `pubspec.yaml` following [semver](https://dart.dev/tools/pub/versioning) and add a matching `## x.y.z` entry, without a date, to its `CHANGELOG.md`. Pull requests that only change docs or CI skip this step.
  * Verify your changes and fix potential warnings/ errors:
    * Check formatting: `dart format .`
    * Run static analyses: `flutter analyze`
@@ -44,6 +45,17 @@ We really appreciate contributions via GitHub pull requests. To contribute take 
 
 Send us your pull request:
 
- * Go to `https://github.com/BaseflowIT/flutter-geolocator` and click the "Compare & pull request" button.
+ * Go to `https://github.com/Baseflow/flutter-geolocator` and click the "Compare & pull request" button.
 
  Please make sure you solved all warnings and errors reported by the static code analyses and that you fill in the full pull request template. Failing to do so will result in us asking you to fix it.
+
+Changes that span more than one package
+---------------------------------------
+
+Open one pull request per package. Each package has its own version and is released on its own, so maintainers need to merge and publish them one at a time. Skip any package your change does not touch.
+
+ 1. `geolocator_platform_interface`. The other packages depend on it, so it is merged and published first.
+ 2. The platform packages: `geolocator_android`, `geolocator_apple`, `geolocator_linux`, `geolocator_web`, `geolocator_windows`. They do not depend on each other, so their order does not matter. If one uses something new from the platform interface, raise its `geolocator_platform_interface` constraint to the version that added it.
+ 3. `geolocator`, the app-facing package. Raise its constraints to the new versions from steps 1 and 2. Check `0.x` packages in particular: `^0.2.6` does not allow `0.3.0`.
+
+You can open the later pull requests as drafts while you wait. One that uses an unpublished API fails CI until the package it needs is on pub.dev. Describe the whole change in the first pull request and link the others to it.

@@ -141,11 +141,10 @@ Android and Apple have tests that CI does not run, so run them yourself (see
 - **Never** put platform-specific logic in `geolocator` beyond re-exports and
   thin delegation.
 
-Adding an API to `Geolocator` touches several packages in order: the method on
-`GeolocatorPlatform`, then the default `MethodChannelGeolocator`, then each
-implementation, then the app-facing facade. Each package is its own pull request
-and its own release, and the app-facing constraint on the interface has to be
-raised before the facade can use the new method.
+Adding an API to `Geolocator` touches the method on `GeolocatorPlatform`, the
+default `MethodChannelGeolocator`, each implementation and the app-facing facade.
+Split it into pull requests as described in
+[Changes that span packages](#changes-that-span-packages).
 
 Traps:
 
@@ -279,6 +278,31 @@ change needs a major version and a README and changelog callout. For the
 platform interface, follow the Flutter guidance on
 [platform interface breaking changes](https://flutter.dev/go/platform-interface-breaking-changes).
 
+### Changes that span packages
+
+Open one pull request per package and skip any package the change does not touch.
+Merge and publish them in this order:
+
+1. `geolocator_platform_interface`. The other packages depend on it.
+2. The platform packages: `geolocator_android`, `geolocator_apple`,
+   `geolocator_linux`, `geolocator_web`, `geolocator_windows`. They do not depend
+   on each other, so their order does not matter. If one uses something new from
+   the platform interface, raise its `geolocator_platform_interface` constraint to
+   the version that added it.
+3. `geolocator`, the app-facing package. Raise its constraints to the new versions
+   from steps 1 and 2. Check `0.x` packages in particular: `^0.2.6` does not allow
+   `0.3.0`.
+
+While preparing them:
+
+- Don't put two packages in one pull request to get CI green. A pull request that
+  uses an unpublished API fails CI until the package it needs is on pub.dev. Keep
+  it a draft until then.
+- Never commit path overrides (`dependency_overrides` or `pubspec_overrides.yaml`).
+- Don't raise a constraint to a version that is not on pub.dev yet.
+- List the merge order in each pull request body. Describe the whole change in the
+  first pull request and link the others to it.
+
 ### PR description style
 
 The [PR template](.github/PULL_REQUEST_TEMPLATE.md) has no headings: it opens
@@ -325,10 +349,8 @@ the release commit on `main` is tagged `<package>_v<version>`, for example
 already bumped its own package's version and added its changelog entry, so there
 is no separate release-prep pull request.
 
-When a release depends on a sibling's new version (an implementation using a new
-platform interface method, or the app-facing package using a new implementation),
-publish the dependency first and raise the constraint in a pull request before
-releasing the dependent package.
+When a release depends on a sibling's new version, follow the order in
+[Changes that span packages](#changes-that-span-packages).
 
 Use `## x.y.z` headings without dates for new releases, newest first. Preserve
 that package's existing bullet style and leave unrelated historical entries
