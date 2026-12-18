@@ -1,3 +1,7 @@
+## 14.2.1
+
+- Fixes the Android permissions section of the README: apps that pass a `foregroundNotificationConfig` must add the `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_LOCATION` permissions to their own manifest. `geolocator_android` no longer declares `FOREGROUND_SERVICE_LOCATION` since 5.1.1+1 (see [#1806](https://github.com/Baseflow/flutter-geolocator/issues/1806)).
+
 ## 14.2.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
