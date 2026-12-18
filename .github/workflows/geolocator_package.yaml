@@ -93,7 +93,9 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ${{ inputs.package }}/coverage/lcov.info
-          flags: unittests
+          # One flag per package, so codecov.yml can compare each package with
+          # its own earlier coverage.
+          flags: ${{ inputs.package }}
           name: ${{ inputs.package }}
 
       - name: Build example

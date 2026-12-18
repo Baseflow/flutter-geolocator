@@ -1,0 +1,22 @@
+# CI only tests the packages that changed, and every package uploads its
+# coverage under a flag named after its directory (see
+# .github/workflows/geolocator_package.yaml). Coverage is therefore compared per
+# package: a total would compare different packages with each other.
+coverage:
+  status:
+    project: false
+
+flag_management:
+  default_rules:
+    # A package that was not tested keeps the coverage of its last upload.
+    carryforward: true
+    statuses:
+      - type: project
+        target: auto
+        # Only report on the packages this commit tested.
+        flag_coverage_not_uploaded_behavior: exclude
+  individual_flags:
+    # The flag all packages shared before they had their own. Carrying it
+    # forward would keep its outdated coverage in every new report.
+    - name: unittests
+      carryforward: false
