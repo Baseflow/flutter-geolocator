@@ -1,5 +1,5 @@
-group 'com.baseflow.geolocator'
-version '1.0'
+group = 'com.baseflow.geolocator'
+version = '1.0'
 
 buildscript {
     repositories {
@@ -22,9 +22,7 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    if (project.android.hasProperty("namespace")) {
-        namespace("com.baseflow.geolocator")
-    }
+    namespace = "com.baseflow.geolocator"
 
     compileSdk flutter.compileSdkVersion
 
@@ -36,8 +34,8 @@ android {
         disable 'InvalidPackage'
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 }
 

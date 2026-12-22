@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes the Android Gradle Plugin 9 build warnings: assigns `group`, `version` and `namespace` with `=`, removes the `package` attribute from `AndroidManifest.xml` and compiles with Java 17 instead of Java 8.
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
