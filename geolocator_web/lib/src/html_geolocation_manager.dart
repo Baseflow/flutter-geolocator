@@ -33,7 +33,7 @@ class HtmlGeolocationManager implements GeolocationManager {
         web.PositionOptions(
           enableHighAccuracy: enableHighAccuracy ?? false,
           timeout:
-              timeout?.inMicroseconds ?? const Duration(days: 1).inMilliseconds,
+              timeout?.inMilliseconds ?? const Duration(days: 1).inMilliseconds,
           maximumAge: maximumAge?.inMilliseconds ?? 0,
         ),
       );
@@ -75,7 +75,7 @@ class HtmlGeolocationManager implements GeolocationManager {
         web.PositionOptions(
           enableHighAccuracy: enableHighAccuracy ?? false,
           timeout:
-              timeout?.inMicroseconds ?? const Duration(days: 1).inMilliseconds,
+              timeout?.inMilliseconds ?? const Duration(days: 1).inMilliseconds,
           maximumAge: maximumAge?.inMilliseconds ?? 0,
         ),
       );

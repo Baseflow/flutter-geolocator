@@ -1,3 +1,7 @@
+## 4.2.1
+
+- Fixes the `timeLimit` being passed to the browser in microseconds instead of milliseconds, which made timeouts 1000 times too long.
+
 ## 4.2.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
