@@ -402,6 +402,64 @@
   OCMVerify(never(), [self->_mockLocationManager stopUpdatingLocation]);
 }
 
+- (void)testOneTimePositionShouldNotReachTheStream {
+  CLLocation *mockLocation = [[CLLocation alloc] initWithLatitude:54.0 longitude:6.4];
+  XCTestExpectation *requestExpectation = [self expectationWithDescription:@"expect the request to receive the location"];
+  [_geolocationHandler startListeningWithDesiredAccuracy: kCLLocationAccuracyBest
+                                          distanceFilter:150
+                       pauseLocationUpdatesAutomatically:NO
+                         showBackgroundLocationIndicator:NO
+                                            activityType:CLActivityTypeOther
+                          allowBackgroundLocationUpdates:NO
+                                           resultHandler:^(CLLocation * _Nullable location) {
+    XCTFail(@"the stream did not report a position");
+  }
+                                            errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTFail(@"no error was reported");
+  }];
+  [_geolocationHandler requestPositionWithDesiredAccuracy:kCLLocationAccuracyBest
+                                            resultHandler:^(CLLocation * _Nullable location) {
+    XCTAssertEqual(location, mockLocation);
+    [requestExpectation fulfill];
+  }
+                                             errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTFail(@"no error was reported");
+  }];
+
+  [_geolocationHandler locationManager:_mockOneTimeLocationManager didUpdateLocations: @[mockLocation]];
+
+  [self waitForExpectationsWithTimeout:5.0 handler:nil];
+}
+
+- (void)testOneTimeErrorShouldNotReachTheStream {
+  NSError *error = [NSError errorWithDomain:kCLErrorDomain code:kCLErrorDenied userInfo:nil];
+  XCTestExpectation *requestExpectation = [self expectationWithDescription:@"expect the request to fail"];
+  [_geolocationHandler startListeningWithDesiredAccuracy: kCLLocationAccuracyBest
+                                          distanceFilter:150
+                       pauseLocationUpdatesAutomatically:NO
+                         showBackgroundLocationIndicator:NO
+                                            activityType:CLActivityTypeOther
+                          allowBackgroundLocationUpdates:NO
+                                           resultHandler:^(CLLocation * _Nullable location) {
+    XCTFail(@"no position was reported");
+  }
+                                            errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTFail(@"the stream did not report an error");
+  }];
+  [_geolocationHandler requestPositionWithDesiredAccuracy:kCLLocationAccuracyBest
+                                            resultHandler:^(CLLocation * _Nullable location) {
+    XCTFail(@"no position was reported");
+  }
+                                             errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTAssertEqualObjects(errorCode, GeolocatorErrorLocationUpdateFailure);
+    [requestExpectation fulfill];
+  }];
+
+  [_geolocationHandler locationManager:_mockOneTimeLocationManager didFailWithError: error];
+
+  [self waitForExpectationsWithTimeout:5.0 handler:nil];
+}
+
 - (void)testStartListeningShouldNotStopListeningOnError {
   NSError *error = [NSError errorWithDomain:kCLErrorDomain code:kCLErrorDenied userInfo:nil];
   XCTestExpectation *expectation = [self expectationWithDescription:@"expect result return third location"];

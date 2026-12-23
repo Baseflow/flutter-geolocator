@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Fixes the position stream reporting an extra position, regardless of `distanceFilter`, every time `getCurrentPosition` is called. The position and the error of a `getCurrentPosition` request now only complete that request and no longer reach the stream.
+
 ## 2.5.0
 
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
