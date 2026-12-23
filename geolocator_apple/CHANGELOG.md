@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Fixes `checkPermission` returning `denied`, and `getCurrentPosition` and `getLastKnownPosition` throwing a `PermissionDeniedException`, on macOS when the app already has location permission. macOS reports the status as not determined while the app holds no location manager; the plugin now keeps one, created off the main thread, and waits for its first report. When the user has denied permission or Location Services are turned off, `checkPermission` on macOS now returns `deniedForever`, as `requestPermission` already did.
+
 ## 2.5.0
 
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
