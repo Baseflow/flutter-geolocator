@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Fixes `distanceFilter: 0`, the default, suppressing position updates while the device is stationary. The value was passed to Core Location as a filter of 0 meters instead of `kCLDistanceFilterNone`; it now disables the filter, as on Android. Apps that pass `LocationSettings` or `AppleSettings` to `getPositionStream` without a `distanceFilter`, or with 0, receive more updates while stationary, and can set a positive `distanceFilter` to receive fewer. Calling `getPositionStream` without settings already disabled the filter.
+
 ## 2.5.0
 
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
