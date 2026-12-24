@@ -5,6 +5,9 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.notNull;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -27,12 +30,15 @@ import org.mockito.MockedStatic;
 import org.mockito.MockitoAnnotations;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import io.flutter.plugin.common.BinaryMessenger;
 import io.flutter.plugin.common.EventChannel;
 
 public class StreamHandlerImplTest {
   private static final String CHANNEL_NAME = "flutter.baseflow.com/geolocator_updates_android";
+  private static final String OTHER_ENGINE_MESSAGE =
+      "There is still another flutter engine connected, not stopping location service";
 
   @Mock PermissionManager mockPermissionManager;
   @Mock GeolocationManager mockGeolocationManager;
@@ -97,6 +103,61 @@ public class StreamHandlerImplTest {
     // Assert
     verify(mockMessenger).setMessageHandler(eq(CHANNEL_NAME), isNull());
     verify(mockGeolocationManager).stopPositionUpdates(mockLocationClient);
+  }
+
+  @Test
+  public void onCancel_whenServiceHasNoListeners_doesNotReportAnotherEngine() {
+    // Arrange
+    StreamHandlerImpl streamHandler = createListeningStreamHandler();
+    streamHandler.setForegroundLocationService(createLocationService());
+
+    // Act
+    streamHandler.onCancel(null);
+
+    // Assert
+    verify(mockGeolocationManager).stopPositionUpdates(mockLocationClient);
+    mockLog.verify(() -> Log.e(any(), eq(OTHER_ENGINE_MESSAGE)), never());
+  }
+
+  @Test
+  public void onCancel_whenAnotherEngineUsesTheService_reportsAnotherEngine() {
+    // Arrange
+    GeolocatorLocationService service = createLocationService();
+    service.startLocationService(false, null, mockEventSink);
+    StreamHandlerImpl streamHandler =
+        new StreamHandlerImpl(mockPermissionManager, mockGeolocationManager);
+    streamHandler.setForegroundLocationService(service);
+    streamHandler.onListen(createForegroundArguments(), mockEventSink);
+
+    // Act
+    streamHandler.onCancel(null);
+
+    // Assert
+    verify(service, never()).stopLocationService();
+    mockLog.verify(() -> Log.e(any(), eq(OTHER_ENGINE_MESSAGE)));
+  }
+
+  private GeolocatorLocationService createLocationService() {
+    GeolocatorLocationService service = mock(GeolocatorLocationService.class, CALLS_REAL_METHODS);
+    doNothing().when(service).enableBackgroundMode(any());
+    return service;
+  }
+
+  private Map<String, Object> createForegroundArguments() {
+    Map<String, Object> icon = new HashMap<>();
+    icon.put("name", "ic_launcher");
+    icon.put("defType", "mipmap");
+    Map<String, Object> config = new HashMap<>();
+    config.put("notificationTitle", "title");
+    config.put("notificationText", "text");
+    config.put("notificationChannelName", "channel");
+    config.put("notificationIcon", icon);
+    config.put("enableWifiLock", false);
+    config.put("enableWakeLock", false);
+    config.put("setOngoing", false);
+    Map<String, Object> arguments = new HashMap<>();
+    arguments.put("foregroundNotificationConfig", config);
+    return arguments;
   }
 
   private StreamHandlerImpl createListeningStreamHandler() {

@@ -90,6 +90,10 @@ public class GeolocatorLocationService extends Service {
     return connectedEngines == 0;
   }
 
+  public boolean hasListeners() {
+    return listenerCount > 0;
+  }
+
   public void flutterEngineConnected() {
 
     connectedEngines++;
