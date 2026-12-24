@@ -79,7 +79,10 @@ public class BackgroundNotification {
     ) {
         int iconId = getDrawableId(options.getNotificationIcon().getName(), options.getNotificationIcon().getDefType());
         if(iconId == 0) {
-            getDrawableId("ic_launcher.png", "mipmap");
+            iconId = context.getApplicationInfo().icon;
+        }
+        if(iconId == 0) {
+            iconId = android.R.drawable.sym_def_app_icon;
         }
 
         builder = builder
