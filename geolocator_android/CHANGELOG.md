@@ -1,3 +1,10 @@
+## 5.3.2
+
+- Fixes the foreground notification not showing the configured title and text when the configured
+  `notificationIcon` cannot be found. The notification now falls back to the icon of the app, or to
+  the default system icon when the app has no icon
+  ([#1060](https://github.com/Baseflow/flutter-geolocator/issues/1060)).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
