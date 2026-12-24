@@ -16,6 +16,29 @@
 
 @end
 
+#if TARGET_OS_OSX
+static double const kFirstAuthorizationReportTimeoutInSeconds = 5.0;
+
+@interface AuthorizationReport : NSObject <CLLocationManagerDelegate>
+@property (nonatomic) BOOL received;
+@end
+
+@implementation AuthorizationReport
+
+- (void) locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status {
+  self.received = YES;
+  CFRunLoopStop(CFRunLoopGetCurrent());
+}
+
+@end
+
+@interface PermissionHandler()
+
+@property (strong, nonatomic) CLLocationManager *statusManager;
+
+@end
+#endif
+
 @implementation PermissionHandler
 
 - (CLLocationManager *) getLocationManager {
@@ -32,12 +55,41 @@
 
 - (void) checkPermissionInBackground:(PermissionConfirmation)completionHandler {
   dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+#if TARGET_OS_OSX
+    [self keepStatusManager];
+#endif
     CLAuthorizationStatus status = [self checkPermission];
     dispatch_async(dispatch_get_main_queue(), ^{
       completionHandler(status);
     });
   });
 }
+
+#if TARGET_OS_OSX
+- (CLLocationManager *) createStatusManager {
+  return [[CLLocationManager alloc] init];
+}
+
+// macOS reports "not determined" until a location manager has reported once, and again after the last one is released.
+- (void) keepStatusManager {
+  @synchronized (self) {
+    if (self.statusManager) {
+      return;
+    }
+
+    AuthorizationReport *report = [[AuthorizationReport alloc] init];
+    self.statusManager = [self createStatusManager];
+    self.statusManager.delegate = report;
+
+    NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:kFirstAuthorizationReportTimeoutInSeconds];
+    while (!report.received && deadline.timeIntervalSinceNow > 0) {
+      if (![[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:deadline]) {
+        [NSThread sleepForTimeInterval:0.005];
+      }
+    }
+  }
+}
+#endif
 
 - (void) requestPermission:(PermissionConfirmation)confirmationHandler
               errorHandler:(PermissionError)errorHandler {
