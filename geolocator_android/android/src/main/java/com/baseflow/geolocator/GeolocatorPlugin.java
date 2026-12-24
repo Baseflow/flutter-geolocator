@@ -182,8 +182,8 @@ public class GeolocatorPlugin implements FlutterPlugin, ActivityAware {
       streamHandler = null;
     }
     if (locationServiceHandler != null) {
-      locationServiceHandler.setContext(null);
       locationServiceHandler.stopListening();
+      locationServiceHandler.setContext(null);
       locationServiceHandler = null;
     }
     if (foregroundLocationService != null) {
