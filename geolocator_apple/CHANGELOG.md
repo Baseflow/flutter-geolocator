@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Adds the `FlutterFramework` dependency to the Swift package, which future versions of Flutter require.
+
 ## 2.5.0
 
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
