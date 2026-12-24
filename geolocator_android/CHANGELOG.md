@@ -1,3 +1,8 @@
+## 5.3.2
+
+- Fixes location updates being started after a position stream or `getCurrentPosition` was cancelled while the location settings check was still pending. The updates of a position stream then kept running and could no longer be stopped ([#1682](https://github.com/Baseflow/flutter-geolocator/issues/1682)).
+- Stops logging that another Flutter engine is still connected when nothing is listening through the foreground location service.
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.

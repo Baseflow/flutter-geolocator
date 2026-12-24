@@ -157,7 +157,7 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
     if (foregroundLocationService != null && foregroundLocationService.canStopLocationService(cancelled)) {
       foregroundLocationService.stopLocationService();
       foregroundLocationService.disableBackgroundMode();
-    } else {
+    } else if (foregroundLocationService != null && foregroundLocationService.hasListeners()) {
       Log.e(TAG, "There is still another flutter engine connected, not stopping location service");
     }
     if (locationClient != null && geolocationManager != null) {

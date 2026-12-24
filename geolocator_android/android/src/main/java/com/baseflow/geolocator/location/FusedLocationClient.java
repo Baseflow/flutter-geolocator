@@ -44,6 +44,7 @@ class FusedLocationClient implements LocationClient {
 
   @Nullable private ErrorCallback errorCallback;
   @Nullable private PositionChangedCallback positionChangedCallback;
+  private boolean isListening = false;
 
   public FusedLocationClient(@NonNull Context context, @Nullable LocationOptions locationOptions) {
     this.context = context;
@@ -158,6 +159,10 @@ class FusedLocationClient implements LocationClient {
 
   @SuppressLint("MissingPermission")
   private void requestPositionUpdates(LocationOptions locationOptions) {
+    if (!isListening) {
+      return;
+    }
+
     LocationRequest locationRequest = buildLocationRequest(locationOptions);
     this.nmeaClient.start();
     fusedLocationProviderClient.requestLocationUpdates(
@@ -234,6 +239,7 @@ class FusedLocationClient implements LocationClient {
 
     this.positionChangedCallback = positionChangedCallback;
     this.errorCallback = errorCallback;
+    this.isListening = true;
 
     LocationRequest locationRequest = buildLocationRequest(this.locationOptions);
     LocationSettingsRequest settingsRequest = buildLocationSettingsRequest(locationRequest);
@@ -245,6 +251,10 @@ class FusedLocationClient implements LocationClient {
             locationSettingsResponse -> requestPositionUpdates(this.locationOptions))
         .addOnFailureListener(
             e -> {
+              if (!isListening) {
+                return;
+              }
+
               if (e instanceof ResolvableApiException) {
                 // When we don't have an activity return an error code explaining the
                 // location services are not enabled
@@ -281,6 +291,7 @@ class FusedLocationClient implements LocationClient {
   }
 
   public void stopPositionUpdates() {
+    this.isListening = false;
     this.nmeaClient.stop();
     fusedLocationProviderClient.removeLocationUpdates(locationCallback);
   }
