@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes the location service status `BroadcastReceiver` staying registered after the app is closed while listening to `getServiceStatusStream` ([#915](https://github.com/Baseflow/flutter-geolocator/issues/915)).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.

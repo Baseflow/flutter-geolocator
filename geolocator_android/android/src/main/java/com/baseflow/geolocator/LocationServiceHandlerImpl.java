@@ -67,6 +67,7 @@ public class LocationServiceHandlerImpl implements EventChannel.StreamHandler {
   private void disposeListeners() {
     if (context != null && receiver != null) {
       context.unregisterReceiver(receiver);
+      receiver = null;
     }
   }
 }
