@@ -24,8 +24,6 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.LocationSettingsRequest;
-import com.google.android.gms.location.LocationSettingsResponse;
-import com.google.android.gms.location.LocationSettingsStates;
 import com.google.android.gms.location.LocationSettingsStatusCodes;
 import com.google.android.gms.location.Priority;
 import com.google.android.gms.location.SettingsClient;
@@ -166,25 +164,7 @@ class FusedLocationClient implements LocationClient {
 
   @Override
   public void isLocationServiceEnabled(LocationServiceListener listener) {
-    LocationServices.getSettingsClient(context)
-        .checkLocationSettings(new LocationSettingsRequest.Builder().build())
-        .addOnCompleteListener(
-            (response) -> {
-              if (!response.isSuccessful()) {
-                listener.onLocationServiceError(ErrorCodes.locationServicesDisabled);
-              } else {
-                LocationSettingsResponse lsr = response.getResult();
-                if (lsr != null) {
-                    LocationSettingsStates settingsStates = lsr.getLocationSettingsStates();
-                    boolean isGpsUsable = settingsStates != null && settingsStates.isGpsUsable();
-                    boolean isNetworkUsable =
-                            settingsStates != null && settingsStates.isNetworkLocationUsable();
-                    listener.onLocationServiceResult(isGpsUsable || isNetworkUsable);
-                } else {
-                    listener.onLocationServiceError(ErrorCodes.locationServicesDisabled);
-                }
-              }
-            });
+    listener.onLocationServiceResult(checkLocationService(context));
   }
 
   @SuppressLint("MissingPermission")
