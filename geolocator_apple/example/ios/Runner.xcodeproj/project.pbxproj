@@ -19,6 +19,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A27A00010000000000000001 /* ActivityTypeMapperTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A27A00010000000000000002 /* ActivityTypeMapperTests.m */; };
 		F694587D27B1673A00EE1C9B /* GeolocationHandlerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F694587C27B1673A00EE1C9B /* GeolocationHandlerTests.m */; };
+		A17460010000000000000001 /* LocationDistanceMapperTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A17460010000000000000002 /* LocationDistanceMapperTests.m */; };
 		F6BD360127B26CA200B25458 /* GeolocatorPluginTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F6BD360027B26CA200B25458 /* GeolocatorPluginTests.m */; };
 /* End PBXBuildFile section */
 
@@ -72,6 +73,7 @@
 		A27A00010000000000000002 /* ActivityTypeMapperTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ActivityTypeMapperTests.m; sourceTree = "<group>"; };
 		F694587C27B1673A00EE1C9B /* GeolocationHandlerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GeolocationHandlerTests.m; sourceTree = "<group>"; };
 		F6BD360027B26CA200B25458 /* GeolocatorPluginTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GeolocatorPluginTests.m; sourceTree = "<group>"; };
+		A17460010000000000000002 /* LocationDistanceMapperTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LocationDistanceMapperTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -179,6 +181,7 @@
 				A27A00010000000000000002 /* ActivityTypeMapperTests.m */,
 				F694587C27B1673A00EE1C9B /* GeolocationHandlerTests.m */,
 				F6BD360027B26CA200B25458 /* GeolocatorPluginTests.m */,
+				A17460010000000000000002 /* LocationDistanceMapperTests.m */,
 			);
 			path = RunnerTests;
 			sourceTree = "<group>";
@@ -386,6 +389,7 @@
 				A27A00010000000000000001 /* ActivityTypeMapperTests.m in Sources */,
 				F694587D27B1673A00EE1C9B /* GeolocationHandlerTests.m in Sources */,
 				F6BD360127B26CA200B25458 /* GeolocatorPluginTests.m in Sources */,
+				A17460010000000000000001 /* LocationDistanceMapperTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

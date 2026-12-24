@@ -12,7 +12,7 @@
 +(CLLocationDistance)toCLLocationDistance:(NSNumber *)value {
     if (!value) return kCLDistanceFilterNone;
     
-    return value > 0 ? value.doubleValue : kCLDistanceFilterNone;
+    return value.doubleValue > 0 ? value.doubleValue : kCLDistanceFilterNone;
 }
 
 @end
