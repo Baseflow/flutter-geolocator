@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes `isLocationServiceEnabled` returning an outdated value right after the location service was turned on or off. It now reads the Android location settings, like `getServiceStatusStream` does, instead of asking Google Play services ([#1317](https://github.com/Baseflow/flutter-geolocator/issues/1317)). As a result it returns `false` when both the GPS and the network provider are disabled, and it no longer throws when the Google Play services check fails.
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
