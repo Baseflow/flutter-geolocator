@@ -185,7 +185,7 @@ public class PermissionManager
     }
 
     if (grantedResult == PackageManager.PERMISSION_GRANTED) {
-        locationPermission = (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q || hasBackgroundAccess(permissions, grantResults))
+        locationPermission = (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q || hasBackgroundAccess(currentActivity))
                 ? LocationPermission.always
                 : LocationPermission.whileInUse;
     } else {
@@ -202,11 +202,9 @@ public class PermissionManager
   }
 
   @RequiresApi(api = Build.VERSION_CODES.Q)
-  private boolean hasBackgroundAccess(String[] permissions, int[] grantResults) {
-    int backgroundPermissionIndex =
-        indexOf(permissions, Manifest.permission.ACCESS_BACKGROUND_LOCATION);
-    return backgroundPermissionIndex >= 0
-        && grantResults[backgroundPermissionIndex] == PackageManager.PERMISSION_GRANTED;
+  private boolean hasBackgroundAccess(Context context) {
+    return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        == PackageManager.PERMISSION_GRANTED;
   }
 
   private static <T> int indexOf(T[] arr, T val) {

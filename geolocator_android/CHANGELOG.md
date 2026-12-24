@@ -1,3 +1,10 @@
+## 5.3.2
+
+- Fixes `requestPermission()` returning `LocationPermission.whileInUse` when the
+  background location permission was already granted. It now returns
+  `LocationPermission.always`, the same as `checkPermission()`
+  ([#1388](https://github.com/Baseflow/flutter-geolocator/issues/1388)).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
