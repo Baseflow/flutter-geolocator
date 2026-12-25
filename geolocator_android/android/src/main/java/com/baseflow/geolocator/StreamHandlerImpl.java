@@ -32,6 +32,7 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
   @Nullable private GeolocatorLocationService foregroundLocationService;
   @Nullable private GeolocationManager geolocationManager;
   @Nullable private LocationClient locationClient;
+  @Nullable private EventChannel.EventSink foregroundServiceEvents;
 
   public StreamHandlerImpl(PermissionManager permissionManager, GeolocationManager geolocationManager) {
     this.permissionManager = permissionManager;
@@ -50,7 +51,7 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
       // to this channel, can outlive the Activity (for example with a cached engine), and the
       // channel is only registered again from onAttachedToEngine. Unregistering it here would
       // make every later 'listen' and 'cancel' fail with a MissingPluginException.
-      disposeListeners(false);
+      disposeListeners();
     }
 
     this.activity = activity;
@@ -85,7 +86,7 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
       return;
     }
 
-    disposeListeners(false);
+    disposeListeners();
     channel.setStreamHandler(null);
     channel = null;
   }
@@ -128,8 +129,13 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
           ForegroundNotificationOptions.parseArguments(
               (Map<String, Object>) map.get("foregroundNotificationConfig"));
     }
+    if (locationClient != null || foregroundServiceEvents != null) {
+      // The EventChannel never cancels a stream whose onListen threw, so it can still be active.
+      disposeListeners();
+    }
     if (foregroundNotificationOptions != null) {
       Log.e(TAG, "Geolocator position updates started using Android foreground service");
+      foregroundServiceEvents = events;
       foregroundLocationService.startLocationService(forceLocationManager, locationOptions, events);
       foregroundLocationService.enableBackgroundMode(foregroundNotificationOptions);
     } else {
@@ -149,16 +155,19 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
 
   @Override
   public void onCancel(Object arguments) {
-    disposeListeners(true);
+    disposeListeners();
   }
 
-  private void disposeListeners(boolean cancelled) {
+  private void disposeListeners() {
     Log.e(TAG, "Geolocator position updates stopped");
-    if (foregroundLocationService != null && foregroundLocationService.canStopLocationService(cancelled)) {
-      foregroundLocationService.stopLocationService();
-      foregroundLocationService.disableBackgroundMode();
-    } else {
-      Log.e(TAG, "There is still another flutter engine connected, not stopping location service");
+    if (foregroundLocationService != null && foregroundServiceEvents != null) {
+      foregroundLocationService.stopLocationService(foregroundServiceEvents);
+      foregroundServiceEvents = null;
+      if (foregroundLocationService.hasListeners()) {
+        Log.e(TAG, "There is still another flutter engine connected, not stopping location service");
+      } else {
+        foregroundLocationService.disableBackgroundMode();
+      }
     }
     if (locationClient != null && geolocationManager != null) {
       geolocationManager.stopPositionUpdates(locationClient);
