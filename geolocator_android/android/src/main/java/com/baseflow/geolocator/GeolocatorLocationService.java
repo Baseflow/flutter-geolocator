@@ -24,6 +24,9 @@ import com.baseflow.geolocator.location.LocationClient;
 import com.baseflow.geolocator.location.LocationMapper;
 import com.baseflow.geolocator.location.LocationOptions;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import io.flutter.plugin.common.EventChannel;
 
 public class GeolocatorLocationService extends Service {
@@ -36,10 +39,10 @@ public class GeolocatorLocationService extends Service {
   // Service is foreground
   private boolean isForeground = false;
   private int connectedEngines = 0;
-  private int listenerCount = 0;
+  // Every engine in the process shares this service, so each stream keeps its own client.
+  private final Map<EventChannel.EventSink, LocationClient> locationClients = new HashMap<>();
   @Nullable private Activity activity = null;
   @Nullable private GeolocationManager geolocationManager = null;
-  @Nullable private LocationClient locationClient;
 
   @Nullable private PowerManager.WakeLock wakeLock = null;
   @Nullable private WifiManager.WifiLock wifiLock = null;
@@ -74,7 +77,10 @@ public class GeolocatorLocationService extends Service {
   public void onDestroy() {
     Log.d(TAG, "Destroying location service.");
 
-    stopLocationService();
+    for (LocationClient locationClient : locationClients.values()) {
+      geolocationManager.stopPositionUpdates(locationClient);
+    }
+    locationClients.clear();
     disableBackgroundMode();
     geolocationManager = null;
     backgroundNotification = null;
@@ -83,11 +89,8 @@ public class GeolocatorLocationService extends Service {
     super.onDestroy();
   }
 
-  public boolean canStopLocationService(boolean cancellationRequested) {
-    if (cancellationRequested) {
-      return listenerCount == 1;
-    }
-    return connectedEngines == 0;
+  public boolean hasListeners() {
+    return !locationClients.isEmpty();
   }
 
   public void flutterEngineConnected() {
@@ -107,13 +110,13 @@ public class GeolocatorLocationService extends Service {
       LocationOptions locationOptions,
       EventChannel.EventSink events) {
 
-    listenerCount++;
     if (geolocationManager != null) {
-      locationClient =
+      LocationClient locationClient =
           geolocationManager.createLocationClient(
               this.getApplicationContext(),
               Boolean.TRUE.equals(forceLocationManager),
               locationOptions);
+      locationClients.put(events, locationClient);
 
       geolocationManager.startPositionUpdates(
           locationClient,
@@ -124,9 +127,9 @@ public class GeolocatorLocationService extends Service {
     }
   }
 
-  public void stopLocationService() {
-    listenerCount--;
+  public void stopLocationService(EventChannel.EventSink events) {
     Log.d(TAG, "Stopping location service.");
+    LocationClient locationClient = locationClients.remove(events);
     if (locationClient != null && geolocationManager != null) {
       geolocationManager.stopPositionUpdates(locationClient);
     }

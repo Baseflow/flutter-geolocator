@@ -1,3 +1,8 @@
+## 5.3.2
+
+- Fixes the foreground location service and its notification staying active after the app is closed while another Flutter engine is running, for example the background engine of `firebase_messaging`. A position stream with a `foregroundNotificationConfig` now stops when the engine that started it is destroyed, and the service stops once no engine is listening through it ([#1382](https://github.com/Baseflow/flutter-geolocator/issues/1382), [#1353](https://github.com/Baseflow/flutter-geolocator/issues/1353), [#1829](https://github.com/Baseflow/flutter-geolocator/issues/1829)).
+- Fixes one Flutter engine stopping the foreground location service of another when it cancels its own position stream.
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
