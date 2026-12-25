@@ -162,7 +162,22 @@ class MethodChannelGeolocator extends GeolocatorPlatform {
     var originalStream = _eventChannel.receiveBroadcastStream(
       locationSettings?.toJson(),
     );
-    var positionStream = _wrapStream(originalStream);
+
+    StreamSubscription<dynamic>? platformSubscription;
+
+    void cancelPlatformSubscription() {
+      if (platformSubscription == null) {
+        return;
+      }
+      platformSubscription?.cancel();
+      platformSubscription = null;
+      _positionStream = null;
+    }
+
+    var positionStream = originalStream.asBroadcastStream(
+      onListen: (subscription) => platformSubscription = subscription,
+      onCancel: (_) => cancelPlatformSubscription(),
+    );
 
     var timeLimit = locationSettings?.timeLimit;
 
@@ -170,7 +185,8 @@ class MethodChannelGeolocator extends GeolocatorPlatform {
       positionStream = positionStream.timeout(
         timeLimit,
         onTimeout: (s) {
-          _positionStream = null;
+          // Cancelling after the error would stop a stream restarted on it.
+          cancelPlatformSubscription();
           s.addError(
             TimeoutException(
               'Time limit reached while waiting for position update.',
@@ -194,15 +210,6 @@ class MethodChannelGeolocator extends GeolocatorPlatform {
           throw error;
         });
     return _positionStream!;
-  }
-
-  Stream<dynamic> _wrapStream(Stream<dynamic> incoming) {
-    return incoming.asBroadcastStream(
-      onCancel: (subscription) {
-        subscription.cancel();
-        _positionStream = null;
-      },
-    );
   }
 
   @override
