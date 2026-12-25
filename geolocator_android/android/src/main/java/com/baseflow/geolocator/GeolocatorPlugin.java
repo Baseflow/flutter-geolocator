@@ -77,7 +77,9 @@ public class GeolocatorPlugin implements FlutterPlugin, ActivityAware {
     locationServiceHandler.startListening(
         flutterPluginBinding.getApplicationContext(), flutterPluginBinding.getBinaryMessenger());
 
-    bindForegroundService(flutterPluginBinding.getApplicationContext());
+    if (!bindForegroundService(flutterPluginBinding.getApplicationContext())) {
+      streamHandler.setForegroundLocationServiceUnavailable();
+    }
   }
 
   @Override
@@ -144,8 +146,8 @@ public class GeolocatorPlugin implements FlutterPlugin, ActivityAware {
     }
   }
 
-  private void bindForegroundService(Context context) {
-    context.bindService(
+  private boolean bindForegroundService(Context context) {
+    return context.bindService(
         new Intent(context, GeolocatorLocationService.class),
         serviceConnection,
         Context.BIND_AUTO_CREATE);

@@ -32,6 +32,8 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
   @Nullable private GeolocatorLocationService foregroundLocationService;
   @Nullable private GeolocationManager geolocationManager;
   @Nullable private LocationClient locationClient;
+  @Nullable private Runnable pendingListen;
+  private boolean isForegroundLocationServiceUnavailable = false;
 
   public StreamHandlerImpl(PermissionManager permissionManager, GeolocationManager geolocationManager) {
     this.permissionManager = permissionManager;
@@ -41,6 +43,17 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
   public void setForegroundLocationService(
       @Nullable GeolocatorLocationService foregroundLocationService) {
     this.foregroundLocationService = foregroundLocationService;
+
+    if (foregroundLocationService != null && pendingListen != null) {
+      Runnable listen = pendingListen;
+      pendingListen = null;
+      listen.run();
+    }
+  }
+
+  /** Makes position streams that need the foreground location service fail instead of wait for it. */
+  void setForegroundLocationServiceUnavailable() {
+    isForegroundLocationServiceUnavailable = true;
   }
 
   public void setActivity(@Nullable Activity activity) {
@@ -109,11 +122,6 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
       return;
     }
 
-    if (foregroundLocationService == null) {
-      Log.e(TAG, "Location background service has not started correctly");
-      return;
-    }
-
     @SuppressWarnings("unchecked")
     Map<String, Object> map = (Map<String, Object>) arguments;
     boolean forceLocationManager = false;
@@ -127,6 +135,15 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
       foregroundNotificationOptions =
           ForegroundNotificationOptions.parseArguments(
               (Map<String, Object>) map.get("foregroundNotificationConfig"));
+    }
+    if (foregroundNotificationOptions != null && foregroundLocationService == null) {
+      if (isForegroundLocationServiceUnavailable) {
+        reportServiceNotStarted(events, null);
+      } else {
+        Log.d(TAG, "Waiting for the location service to connect");
+        pendingListen = () -> listenAfterServiceConnected(arguments, events);
+      }
+      return;
     }
     if (foregroundNotificationOptions != null) {
       Log.e(TAG, "Geolocator position updates started using Android foreground service");
@@ -147,12 +164,31 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
     }
   }
 
+  private void listenAfterServiceConnected(Object arguments, EventChannel.EventSink events) {
+    try {
+      onListen(arguments, events);
+    } catch (RuntimeException e) {
+      // Android can refuse the foreground service, and here no EventChannel catches the exception.
+      disposeListeners(true);
+      reportServiceNotStarted(events, e);
+    }
+  }
+
+  private void reportServiceNotStarted(EventChannel.EventSink events, @Nullable Exception cause) {
+    Log.e(TAG, "Location background service has not started correctly", cause);
+    events.error(
+        ErrorCodes.errorWhileAcquiringPosition.toString(),
+        ErrorCodes.errorWhileAcquiringPosition.toDescription(),
+        null);
+  }
+
   @Override
   public void onCancel(Object arguments) {
     disposeListeners(true);
   }
 
   private void disposeListeners(boolean cancelled) {
+    pendingListen = null;
     Log.e(TAG, "Geolocator position updates stopped");
     if (foregroundLocationService != null && foregroundLocationService.canStopLocationService(cancelled)) {
       foregroundLocationService.stopLocationService();
