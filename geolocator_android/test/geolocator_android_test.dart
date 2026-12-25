@@ -1243,6 +1243,189 @@ void main() {
 
         // If previous stream is not properly cleaned up this will have no elements
         expect(await streamQueue.next, mockPosition);
+
+        // Clean up
+        await streamQueue.cancel();
+      });
+
+      group('And listening again', () {
+        const channelName = 'flutter.baseflow.com/geolocator_updates_android';
+        const timeLimit = LocationSettings(
+          timeLimit: Duration(milliseconds: 5),
+        );
+
+        late GeolocatorAndroid geolocator;
+        late StreamController<Map<String, dynamic>> firstController;
+        late StreamController<Map<String, dynamic>> retryController;
+        late EventChannelMock firstChannel;
+        late EventChannelMock retryChannel;
+
+        Stream<Position> restart() {
+          retryChannel = EventChannelMock(
+            channelName: channelName,
+            stream: retryController.stream,
+          );
+          return geolocator.getPositionStream();
+        }
+
+        Iterable<String> methods(EventChannelMock channel) =>
+            channel.log.map((call) => call.method);
+
+        setUp(() {
+          geolocator = GeolocatorAndroid();
+          firstController = StreamController<Map<String, dynamic>>();
+          retryController = StreamController<Map<String, dynamic>>();
+          firstChannel = EventChannelMock(
+            channelName: channelName,
+            stream: firstController.stream,
+          );
+        });
+
+        test('Should receive positions when restarted in onError', () async {
+          final retryQueue = Completer<StreamQueue<Position>>();
+          geolocator
+              .getPositionStream(locationSettings: timeLimit)
+              .listen(
+                (_) {},
+                onError: (_) => retryQueue.complete(StreamQueue(restart())),
+              );
+
+          final positions = await retryQueue.future;
+          final nextPosition = positions.next;
+          await pumpEventQueue();
+          retryController.add(mockPosition.toJson());
+
+          expect(methods(firstChannel), ['listen', 'cancel']);
+          expect(methods(retryChannel), ['listen']);
+          expect(await nextPosition, mockPosition);
+
+          await positions.cancel();
+          expect(methods(retryChannel), ['listen', 'cancel']);
+        });
+
+        test('Should receive positions when restarted in onDone', () async {
+          final retryQueue = Completer<StreamQueue<Position>>();
+          geolocator
+              .getPositionStream(locationSettings: timeLimit)
+              .listen(
+                (_) {},
+                onError: (_) {},
+                onDone: () => retryQueue.complete(StreamQueue(restart())),
+              );
+
+          final positions = await retryQueue.future;
+          final nextPosition = positions.next;
+          await pumpEventQueue();
+          retryController.add(mockPosition.toJson());
+
+          expect(methods(firstChannel), ['listen', 'cancel']);
+          expect(methods(retryChannel), ['listen']);
+          expect(await nextPosition, mockPosition);
+
+          await positions.cancel();
+        });
+
+        test(
+          'Should receive positions when restarted after await for',
+          () async {
+            try {
+              await for (final _ in geolocator.getPositionStream(
+                locationSettings: timeLimit,
+              )) {}
+              fail('The stream should end with a TimeoutException.');
+            } on TimeoutException {
+              final positions = StreamQueue(restart());
+              final nextPosition = positions.next;
+              await pumpEventQueue();
+              retryController.add(mockPosition.toJson());
+
+              expect(methods(firstChannel), ['listen', 'cancel']);
+              expect(methods(retryChannel), ['listen']);
+              expect(await nextPosition, mockPosition);
+
+              await positions.cancel();
+            }
+          },
+        );
+
+        test('Should share one new stream between all listeners', () async {
+          final retryStreams = <Stream<Position>>[];
+          final subscriptions = <StreamSubscription<Position>>[];
+          var receivedPositions = 0;
+
+          void onTimeout(_) {
+            final retryStream = retryStreams.isEmpty
+                ? restart()
+                : geolocator.getPositionStream();
+            retryStreams.add(retryStream);
+            subscriptions.add(retryStream.listen((_) => receivedPositions++));
+          }
+
+          geolocator.getPositionStream(locationSettings: timeLimit)
+            ..listen((_) {}, onError: onTimeout)
+            ..listen((_) {}, onError: onTimeout);
+
+          await Future.delayed(const Duration(milliseconds: 50));
+          retryStreams.add(geolocator.getPositionStream());
+          retryController.add(mockPosition.toJson());
+          await pumpEventQueue();
+
+          expect(retryStreams, hasLength(3));
+          expect(retryStreams.toSet(), hasLength(1));
+          expect(receivedPositions, 2);
+          expect(methods(firstChannel), ['listen', 'cancel']);
+          expect(methods(retryChannel), ['listen']);
+
+          for (final subscription in subscriptions) {
+            await subscription.cancel();
+          }
+        });
+
+        test(
+          'Should receive positions when restarted right after cancelling',
+          () async {
+            geolocator.getPositionStream().listen((_) {}).cancel();
+            final positions = StreamQueue(restart());
+            final nextPosition = positions.next;
+            await pumpEventQueue();
+            retryController.add(mockPosition.toJson());
+
+            expect(methods(firstChannel), ['listen', 'cancel']);
+            expect(methods(retryChannel), ['listen']);
+            expect(await nextPosition, mockPosition);
+
+            await positions.cancel();
+          },
+        );
+
+        test(
+          'Should receive positions when restarted on a platform error',
+          () async {
+            final receivedPositions = <Position>[];
+            late StreamSubscription<Position> subscription;
+            subscription = geolocator.getPositionStream().listen(
+              (_) => fail('The cancelled subscription received a position.'),
+              onError: (_) {
+                subscription.cancel();
+                subscription = geolocator.getPositionStream().listen(
+                  receivedPositions.add,
+                );
+              },
+            );
+
+            firstController.addError(
+              PlatformException(code: 'LOCATION_UPDATE_FAILURE'),
+            );
+            await pumpEventQueue();
+            firstController.add(mockPosition.toJson());
+            await pumpEventQueue();
+
+            expect(receivedPositions, [mockPosition]);
+
+            await subscription.cancel();
+            expect(methods(firstChannel), ['listen', 'cancel']);
+          },
+        );
       });
     });
 
