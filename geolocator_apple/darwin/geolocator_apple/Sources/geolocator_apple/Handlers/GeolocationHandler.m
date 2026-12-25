@@ -228,7 +228,7 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
   
   if (mostRecentLocation) {
     [self completeOneTimeRequestsWithLocation:mostRecentLocation];
-    if (self.listenerResultHandler != nil) {
+    if (self.listenerResultHandler != nil && manager == [self getLocationManager]) {
       self.listenerResultHandler(mostRecentLocation);
     }
   }
@@ -253,7 +253,7 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
     return;
   }
   
-  if (self.errorHandler) {
+  if (self.errorHandler && manager == [self getLocationManager]) {
     self.errorHandler(GeolocatorErrorLocationUpdateFailure, error.localizedDescription);
   }
   
