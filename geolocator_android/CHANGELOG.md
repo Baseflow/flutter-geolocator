@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes a position stream that stops emitting positions when it is listened to again right after its `timeLimit` was reached. The previous stream was cancelled only after the `TimeoutException` was delivered, which also stopped the new stream. Resolves [#1621](https://github.com/Baseflow/flutter-geolocator/issues/1621).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
