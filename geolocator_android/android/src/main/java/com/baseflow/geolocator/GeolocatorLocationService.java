@@ -139,12 +139,13 @@ public class GeolocatorLocationService extends Service {
     } else {
       Log.d(TAG, "Start service in foreground mode.");
 
-      backgroundNotification =
+      BackgroundNotification newNotification =
           new BackgroundNotification(
               this.getApplicationContext(), CHANNEL_ID, ONGOING_NOTIFICATION_ID, options);
-      backgroundNotification.updateChannel(options.getNotificationChannelName());
-      Notification notification = backgroundNotification.build();
+      newNotification.updateChannel(options.getNotificationChannelName());
+      Notification notification = newNotification.build();
       startForeground(ONGOING_NOTIFICATION_ID, notification);
+      backgroundNotification = newNotification;
       isForeground = true;
     }
     obtainWakeLocks(options);

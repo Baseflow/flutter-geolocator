@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes a position stream that is listened to right after a cold start never receiving a position or an error, because the foreground location service was not connected yet. A stream with a `foregroundNotificationConfig` now starts once the service connects, and reports an error when the service can't be started. A stream without one no longer waits for the service ([#1739](https://github.com/Baseflow/flutter-geolocator/issues/1739)).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
