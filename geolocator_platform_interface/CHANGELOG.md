@@ -1,3 +1,7 @@
+## 4.5.1
+
+- Fixes a position stream that stops emitting positions when it is listened to again right after its `timeLimit` was reached. The previous stream was cancelled only after the `TimeoutException` was delivered, which also stopped the new stream. See [#1621](https://github.com/Baseflow/flutter-geolocator/issues/1621).
+
 ## 4.5.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
