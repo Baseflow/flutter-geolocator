@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Fixes location updates that keep running, and draining the battery, after a position stream completes a pending `getCurrentPosition` request and is then cancelled. The location manager of `getCurrentPosition` was only stopped by its own position or error; it now stops as soon as its requests are completed or failed.
+
 ## 2.5.0
 
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
