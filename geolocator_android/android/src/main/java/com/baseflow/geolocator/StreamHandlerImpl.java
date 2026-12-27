@@ -32,6 +32,7 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
   @Nullable private GeolocatorLocationService foregroundLocationService;
   @Nullable private GeolocationManager geolocationManager;
   @Nullable private LocationClient locationClient;
+  private boolean foregroundStartFailed = false;
 
   public StreamHandlerImpl(PermissionManager permissionManager, GeolocationManager geolocationManager) {
     this.permissionManager = permissionManager;
@@ -130,8 +131,22 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
     }
     if (foregroundNotificationOptions != null) {
       Log.e(TAG, "Geolocator position updates started using Android foreground service");
-      foregroundLocationService.startLocationService(forceLocationManager, locationOptions, events);
-      foregroundLocationService.enableBackgroundMode(foregroundNotificationOptions);
+      try {
+        // Android can refuse the foreground service, so only start the updates once it runs.
+        foregroundLocationService.enableBackgroundMode(foregroundNotificationOptions);
+        foregroundLocationService.startLocationService(
+            forceLocationManager, locationOptions, events);
+      } catch (RuntimeException e) {
+        Log.e(TAG, "Location background service has not started correctly", e);
+        foregroundStartFailed = true;
+        if (!foregroundLocationService.hasListeners()) {
+          foregroundLocationService.disableBackgroundMode();
+        }
+        events.error(
+            ErrorCodes.errorWhileAcquiringPosition.toString(),
+            ErrorCodes.errorWhileAcquiringPosition.toDescription(),
+            null);
+      }
     } else {
       Log.e(TAG, "Geolocator position updates started");
       locationClient =
@@ -149,6 +164,11 @@ class StreamHandlerImpl implements EventChannel.StreamHandler {
 
   @Override
   public void onCancel(Object arguments) {
+    if (foregroundStartFailed) {
+      // Nothing was started for this stream, and another Flutter engine can be using the service.
+      foregroundStartFailed = false;
+      return;
+    }
     disposeListeners(true);
   }
 

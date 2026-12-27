@@ -90,6 +90,10 @@ public class GeolocatorLocationService extends Service {
     return connectedEngines == 0;
   }
 
+  public boolean hasListeners() {
+    return listenerCount > 0;
+  }
+
   public void flutterEngineConnected() {
 
     connectedEngines++;
@@ -107,7 +111,6 @@ public class GeolocatorLocationService extends Service {
       LocationOptions locationOptions,
       EventChannel.EventSink events) {
 
-    listenerCount++;
     if (geolocationManager != null) {
       locationClient =
           geolocationManager.createLocationClient(
@@ -122,6 +125,7 @@ public class GeolocatorLocationService extends Service {
           (ErrorCodes errorCodes) ->
               events.error(errorCodes.toString(), errorCodes.toDescription(), null));
     }
+    listenerCount++;
   }
 
   public void stopLocationService() {
@@ -139,12 +143,13 @@ public class GeolocatorLocationService extends Service {
     } else {
       Log.d(TAG, "Start service in foreground mode.");
 
-      backgroundNotification =
+      BackgroundNotification newNotification =
           new BackgroundNotification(
               this.getApplicationContext(), CHANNEL_ID, ONGOING_NOTIFICATION_ID, options);
-      backgroundNotification.updateChannel(options.getNotificationChannelName());
-      Notification notification = backgroundNotification.build();
+      newNotification.updateChannel(options.getNotificationChannelName());
+      Notification notification = newNotification.build();
       startForeground(ONGOING_NOTIFICATION_ID, notification);
+      backgroundNotification = newNotification;
       isForeground = true;
     }
     obtainWakeLocks(options);

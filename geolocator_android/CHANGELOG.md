@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Starts the location updates of a position stream with a `foregroundNotificationConfig` only after the foreground service started, and reports an error on the stream when the service can't be started.
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
