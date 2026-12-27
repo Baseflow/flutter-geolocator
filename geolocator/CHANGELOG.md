@@ -1,3 +1,7 @@
+## 14.2.1
+
+- Updates the `getPositionStream` examples in the README so they no longer print the coordinates. On Android, `print` also writes to the system log in release builds.
+
 ## 14.2.0
 
 - Raises the minimum SDK to Dart 3.12 and Flutter 3.44.

@@ -289,7 +289,7 @@ final LocationSettings locationSettings = LocationSettings(
 );
 StreamSubscription<Position> positionStream = Geolocator.getPositionStream(locationSettings: locationSettings).listen(
     (Position? position) {
-        print(position == null ? 'Unknown' : '${position.latitude.toString()}, ${position.longitude.toString()}');
+        // Use the position here.
     });
 ```
 
@@ -348,7 +348,7 @@ Position position = await Geolocator.getCurrentPosition(locationSettings: locati
 // supply location settings to getPositionStream
 StreamSubscription<Position> positionStream = Geolocator.getPositionStream(locationSettings: locationSettings).listen(
         (Position? position) {
-      print(position == null ? 'Unknown' : '${position.latitude.toString()}, ${position.longitude.toString()}');
+      // Use the position here.
     });
 ```
 
