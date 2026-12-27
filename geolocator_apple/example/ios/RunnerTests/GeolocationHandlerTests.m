@@ -450,6 +450,94 @@
   OCMVerify(never(), [self->_mockLocationManager stopUpdatingLocation]);
 }
 
+- (void)testStreamPositionShouldStopTheOneTimeLocationManager {
+  CLLocation *mockLocation = [[CLLocation alloc] initWithLatitude:54.0 longitude:6.4];
+  __block int streamPositions = 0;
+  __block int completedRequests = 0;
+  [_geolocationHandler startListeningWithDesiredAccuracy: kCLLocationAccuracyBest
+                                          distanceFilter:0
+                       pauseLocationUpdatesAutomatically:NO
+                         showBackgroundLocationIndicator:NO
+                                            activityType:CLActivityTypeOther
+                          allowBackgroundLocationUpdates:NO
+                                           resultHandler:^(CLLocation * _Nullable location) {
+    streamPositions++;
+  }
+                                            errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTFail(@"no error was reported");
+  }];
+  [_geolocationHandler requestPositionWithDesiredAccuracy:kCLLocationAccuracyBest
+                                            resultHandler:^(CLLocation * _Nullable location) {
+    completedRequests++;
+  }
+                                             errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    XCTFail(@"no error was reported");
+  }];
+
+  [_geolocationHandler locationManager:_mockLocationManager didUpdateLocations: @[mockLocation]];
+
+  XCTAssertEqual(streamPositions, 1);
+  XCTAssertEqual(completedRequests, 1);
+  OCMVerify(times(1), [self->_mockOneTimeLocationManager startUpdatingLocation]);
+  OCMVerify(times(1), [self->_mockOneTimeLocationManager stopUpdatingLocation]);
+  OCMVerify(never(), [self->_mockLocationManager stopUpdatingLocation]);
+
+  [_geolocationHandler stopListening];
+
+  OCMVerify(times(1), [self->_mockLocationManager stopUpdatingLocation]);
+}
+
+- (void)testStreamErrorShouldStopTheOneTimeLocationManager {
+  NSError *error = [NSError errorWithDomain:kCLErrorDomain code:kCLErrorDenied userInfo:nil];
+  __block int streamErrors = 0;
+  __block int failedRequests = 0;
+  [_geolocationHandler startListeningWithDesiredAccuracy: kCLLocationAccuracyBest
+                                          distanceFilter:0
+                       pauseLocationUpdatesAutomatically:NO
+                         showBackgroundLocationIndicator:NO
+                                            activityType:CLActivityTypeOther
+                          allowBackgroundLocationUpdates:NO
+                                           resultHandler:^(CLLocation * _Nullable location) {
+    XCTFail(@"no position was reported");
+  }
+                                            errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    streamErrors++;
+  }];
+  [_geolocationHandler requestPositionWithDesiredAccuracy:kCLLocationAccuracyBest
+                                            resultHandler:^(CLLocation * _Nullable location) {
+    XCTFail(@"no position was reported");
+  }
+                                             errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {
+    failedRequests++;
+  }];
+
+  [_geolocationHandler locationManager:_mockLocationManager didFailWithError:error];
+
+  XCTAssertEqual(streamErrors, 1);
+  XCTAssertEqual(failedRequests, 1);
+  OCMVerify(times(1), [self->_mockOneTimeLocationManager stopUpdatingLocation]);
+  OCMVerify(never(), [self->_mockLocationManager stopUpdatingLocation]);
+}
+
+- (void)testStreamEventsShouldNotTouchTheOneTimeLocationManagerWithoutARequest {
+  CLLocation *mockLocation = [[CLLocation alloc] initWithLatitude:54.0 longitude:6.4];
+  NSError *error = [NSError errorWithDomain:kCLErrorDomain code:kCLErrorDenied userInfo:nil];
+  [_geolocationHandler startListeningWithDesiredAccuracy: kCLLocationAccuracyBest
+                                          distanceFilter:0
+                       pauseLocationUpdatesAutomatically:NO
+                         showBackgroundLocationIndicator:NO
+                                            activityType:CLActivityTypeOther
+                          allowBackgroundLocationUpdates:NO
+                                           resultHandler:^(CLLocation * _Nullable location) {}
+                                            errorHandler:^(NSString * _Nonnull errorCode, NSString * _Nonnull errorDescription) {}];
+
+  [_geolocationHandler locationManager:_mockLocationManager didUpdateLocations: @[mockLocation]];
+  [_geolocationHandler locationManager:_mockLocationManager didFailWithError:error];
+
+  OCMVerify(never(), [self->_mockOneTimeLocationManager startUpdatingLocation]);
+  OCMVerify(never(), [self->_mockOneTimeLocationManager stopUpdatingLocation]);
+}
+
 - (void)testListeningBackgroundGeolocationOnlyWhenAllowedAndEnabled {
   id geolocationHandlerMock = OCMPartialMock(_geolocationHandler);
   [geolocationHandlerMock setLocationManagerOverride:_mockLocationManager];

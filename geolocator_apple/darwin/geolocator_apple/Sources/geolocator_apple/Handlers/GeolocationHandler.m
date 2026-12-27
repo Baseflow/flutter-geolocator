@@ -191,18 +191,20 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
 }
 
 - (void)completeOneTimeRequestsWithLocation:(CLLocation *)location {
+  if (self.oneTimeResultHandlers.count == 0) return;
+
   NSArray<GeolocatorResult> *resultHandlers = [self.oneTimeResultHandlers copy];
-  [self.oneTimeResultHandlers removeAllObjects];
-  [self.oneTimeErrorHandlers removeAllObjects];
+  [self stopOneTimeLocationListening];
   for (GeolocatorResult resultHandler in resultHandlers) {
     resultHandler(location);
   }
 }
 
 - (void)failOneTimeRequestsWithDescription:(NSString *)errorDescription {
+  if (self.oneTimeErrorHandlers.count == 0) return;
+
   NSArray<GeolocatorError> *errorHandlers = [self.oneTimeErrorHandlers copy];
-  [self.oneTimeResultHandlers removeAllObjects];
-  [self.oneTimeErrorHandlers removeAllObjects];
+  [self stopOneTimeLocationListening];
   for (GeolocatorError errorHandler in errorHandlers) {
     errorHandler(GeolocatorErrorLocationUpdateFailure, errorDescription);
   }
@@ -232,10 +234,6 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
       self.listenerResultHandler(mostRecentLocation);
     }
   }
-  
-  if (manager == [self getOneTimeLocationManager]) {
-    [self stopOneTimeLocationListening];
-  }
 }
 
 - (void)locationManager:(CLLocationManager *)manager
@@ -258,10 +256,6 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
   }
   
   [self failOneTimeRequestsWithDescription:error.localizedDescription];
-  
-  if (manager == [self getOneTimeLocationManager]) {
-    [self stopOneTimeLocationListening];
-  }
 }
 
 - (void)failOneTimeRequestAfterGracePeriodWithDescription:(NSString *)errorDescription {
@@ -283,7 +277,6 @@ double const kLocationUnknownGracePeriodInSeconds = 360.0;
       return;
     }
     
-    [[strongSelf getOneTimeLocationManager] stopUpdatingLocation];
     [strongSelf failOneTimeRequestsWithDescription:errorDescription];
   });
 }
