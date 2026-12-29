@@ -1,3 +1,7 @@
+## 5.3.2
+
+- Fixes `LocationAccuracy.reduced` (index `6`) falling through to `LocationAccuracy.best` (`PRIORITY_HIGH_ACCURACY`) instead of `LocationAccuracy.lowest` (`PRIORITY_PASSIVE`) on Android ([#1892](https://github.com/Baseflow/flutter-geolocator/issues/1892)).
+
 ## 5.3.1
 
 - Bumps `androidx.core:core` to version 1.18.0, which requires `compileSdk` 36 and Android Gradle Plugin 8.9.1 or higher.
