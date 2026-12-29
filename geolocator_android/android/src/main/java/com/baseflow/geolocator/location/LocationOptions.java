@@ -40,6 +40,7 @@ public class LocationOptions {
     if (accuracy != null) {
       switch (accuracy) {
         case 0:
+        case 6: // Dart LocationAccuracy.reduced maps to lowest (PRIORITY_PASSIVE) on Android.
           locationAccuracy = LocationAccuracy.lowest;
           break;
         case 1:
