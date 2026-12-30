@@ -352,6 +352,16 @@ StreamSubscription<Position> positionStream = Geolocator.getPositionStream(locat
     });
 ```
 
+#### Altitude on Android
+
+By default, `Position.altitude` on Android is usually the height above the WGS84 ellipsoid, while iOS reports the height above mean sea level. The two can differ by tens of meters. To get the height above mean sea level on Android, set `useMSLAltitude` in the `AndroidSettings`:
+
+```dart
+final locationSettings = AndroidSettings(useMSLAltitude: true);
+```
+
+This only works for `Geolocator.getPositionStream()`, and only on devices that provide the needed NMEA messages. On Android 14 and above, the height above mean sea level is used whenever the location includes it, also without this setting.
+
 #### Location accuracy (Android and iOS 14+ only)
 
 To query if a user enabled Approximate location fetching or Precise location fetching, you can call the `Geolocator.getLocationAccuracy()` method. This will return a `Future<LocationAccuracyStatus>`, which when completed contains a `LocationAccuracyStatus.reduced` if the user has enabled Approximate location fetching or `LocationAccuracyStatus.precise` if the user has enabled Precise location fetching.
